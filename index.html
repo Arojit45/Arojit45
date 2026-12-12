@@ -1,0 +1,1932 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AROJIT PAUL // Cyberpunk Developer Universe</title>
+  <meta name="description" content="Arojit Paul — Java Full-Stack Developer, AI Engineering Explorer, and MERN Stack Developer. Enter the Cyberpunk: Edgerunners Developer Universe." />
+
+  <!-- Google Fonts: Orbitron, Oxanium, Space Grotesk, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&family=Oxanium:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cyber: {
+              bg: '#070914',
+              deep: '#0B1020',
+              card: '#11182B',
+              cyan: '#00F5FF',
+              magenta: '#FF2BD6',
+              purple: '#A855F7',
+              blue: '#3B82F6',
+              acid: '#C7FF00',
+              text: '#F8FAFC',
+              muted: '#94A3B8'
+            }
+          },
+          fontFamily: {
+            display: ['Orbitron', 'sans-serif'],
+            cyber: ['Oxanium', 'sans-serif'],
+            sans: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       CYBERPUNK: EDGERUNNERS (STUDIO TRIGGER) DESIGN SYSTEM
+       ========================================================================== */
+    :root {
+      --bg: #070914;
+      --deep: #0B1020;
+      --card: #11182B;
+      --cyan: #00F5FF;
+      --magenta: #FF2BD6;
+      --purple: #A855F7;
+      --blue: #3B82F6;
+      --acid: #C7FF00;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070914;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #00F5FF, #FF2BD6);
+      border-radius: 0;
+    }
+
+    /* Subtle CRT Scanline Overlay */
+    .crt-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%,
+        rgba(0, 0, 0, 0.16) 50%
+      );
+      background-size: 100% 4px;
+      opacity: 0.35;
+    }
+
+    /* Cyberpunk Grid Background */
+    .cyber-grid {
+      background-image:
+        linear-gradient(rgba(0, 245, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 245, 255, 0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* Sharp Chamfered Polygon Corners (Edgerunners HUD) */
+    .clip-cyber {
+      clip-path: polygon(
+        0 14px, 14px 0,
+        calc(100% - 14px) 0, 100% 14px,
+        100% calc(100% - 14px), calc(100% - 14px) 100%,
+        14px 100%, 0 calc(100% - 14px)
+      );
+    }
+
+    .clip-cyber-sm {
+      clip-path: polygon(
+        0 8px, 8px 0,
+        100% 0, 100% calc(100% - 8px),
+        calc(100% - 8px) 100%, 0 100%
+      );
+    }
+
+    .clip-cyber-btn {
+      clip-path: polygon(
+        0 0, calc(100% - 12px) 0,
+        100% 12px, 100% 100%,
+        12px 100%, 0 calc(100% - 12px)
+      );
+    }
+
+    /* Holographic Card Surface */
+    .holo-card {
+      background: linear-gradient(145deg, rgba(17, 24, 43, 0.92), rgba(11, 16, 32, 0.96));
+      border: 1px solid rgba(0, 245, 255, 0.22);
+      box-shadow: 0 0 24px rgba(0, 245, 255, 0.06), inset 0 0 20px rgba(0, 245, 255, 0.03);
+      backdrop-filter: blur(10px);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+    }
+
+    .holo-card:hover {
+      border-color: rgba(0, 245, 255, 0.65);
+      box-shadow: 0 0 30px rgba(0, 245, 255, 0.16), -2px 0 12px rgba(255, 43, 214, 0.18);
+    }
+
+    /* Chromatic Aberration Glitch Text */
+    .glitch-text {
+      position: relative;
+      display: inline-block;
+      text-shadow: 2px 0 rgba(255, 43, 214, 0.75), -2px 0 rgba(0, 245, 255, 0.75);
+    }
+
+    .glitch-text:hover {
+      animation: rgbGlitch 0.35s steps(2, end) infinite;
+    }
+
+    @keyframes rgbGlitch {
+      0% { text-shadow: 2px 0 #FF2BD6, -2px 0 #00F5FF; transform: translate(0); }
+      25% { text-shadow: -3px 1px #C7FF00, 3px -1px #FF2BD6; transform: translate(-1px, 1px); }
+      50% { text-shadow: 3px -1px #00F5FF, -3px 1px #A855F7; transform: translate(1px, -1px); }
+      75% { text-shadow: -2px 0 #FF2BD6, 2px 0 #00F5FF; transform: translate(0, 1px); }
+      100% { text-shadow: 2px 0 #FF2BD6, -2px 0 #00F5FF; transform: translate(0); }
+    }
+
+    /* Sandevistan Afterimage Trail on Hover */
+    .sandevistan-btn {
+      position: relative;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .sandevistan-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, #00F5FF, #C7FF00, #FF2BD6);
+      opacity: 0;
+      z-index: -1;
+      transform: translateX(0);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      filter: blur(8px);
+    }
+    .sandevistan-btn:hover::before {
+      opacity: 0.45;
+      transform: translateX(-6px);
+    }
+    .sandevistan-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Typing Cursor */
+    .typing-cursor {
+      display: inline-block;
+      width: 10px;
+      height: 1.1em;
+      background-color: #C7FF00;
+      margin-left: 4px;
+      vertical-align: middle;
+      animation: blink 0.85s step-end infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* Anime Character Idle Breathing & Natural Waving Arm */
+    @keyframes characterIdle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes armWave {
+      0%, 100% { transform: rotate(0deg); }
+      18% { transform: rotate(-16deg); }
+      34% { transform: rotate(10deg); }
+      50% { transform: rotate(-14deg); }
+      66% { transform: rotate(6deg); }
+      82% { transform: rotate(-4deg); }
+    }
+    @keyframes speechFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .animate-char-idle {
+      animation: characterIdle 4.2s ease-in-out infinite;
+    }
+    .animate-arm-wave {
+      transform-origin: 265px 255px;
+      animation: armWave 3.2s ease-in-out infinite;
+    }
+    .animate-speech-float {
+      animation: speechFloat 3.6s ease-in-out infinite;
+    }
+
+    /* Project Dossier Expand/Collapse Transition */
+    .dossier-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+      opacity: 0;
+    }
+    .dossier-card.is-open .dossier-body {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .dossier-inner {
+      overflow: hidden;
+    }
+    .dossier-card.is-open {
+      border-color: #00F5FF;
+      box-shadow: 0 0 36px rgba(0, 245, 255, 0.2), inset 0 0 24px rgba(0, 245, 255, 0.06);
+    }
+    .dossier-card.flagship.is-open {
+      border-color: #C7FF00;
+      box-shadow: 0 0 42px rgba(199, 255, 0, 0.2), 0 0 28px rgba(0, 245, 255, 0.16);
+    }
+
+    /* Architecture Data Flow Pulse */
+    @keyframes flowPulse {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+    .arch-connector {
+      background: linear-gradient(90deg, rgba(0,245,255,0.2), #00F5FF, #C7FF00, rgba(0,245,255,0.2));
+      background-size: 200% 100%;
+      animation: flowPulse 2.2s linear infinite;
+    }
+
+    /* Toast Notification */
+    #hud-toast {
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    /* Reduced Motion Support */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .crt-overlay {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-cyber-bg text-cyber-text antialiased selection:bg-cyber-cyan selection:text-cyber-bg">
+
+  <!-- Subtle CRT Scanline Overlay -->
+  <div class="crt-overlay" aria-hidden="true"></div>
+
+  <!-- Cyberpunk HUD Toast Notification (replaces alert/confirm) -->
+  <div id="hud-toast" role="status" aria-live="polite"
+       class="fixed bottom-6 right-6 z-50 max-w-md translate-y-24 opacity-0 pointer-events-none">
+    <div class="clip-cyber-sm bg-cyber-card/95 border border-cyber-cyan px-5 py-3.5 shadow-[0_0_25px_rgba(0,245,255,0.3)] backdrop-blur-md">
+      <div class="flex items-start gap-3">
+        <span class="mt-1 h-2.5 w-2.5 shrink-0 bg-cyber-acid shadow-[0_0_8px_#C7FF00]"></span>
+        <div>
+          <p id="hud-toast-title" class="font-mono text-xs uppercase tracking-widest text-cyber-cyan font-bold">SYSTEM NOTICE</p>
+          <p id="hud-toast-msg" class="text-sm text-cyber-text mt-0.5"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       1. RESPONSIVE CYBERPUNK HUD NAVBAR
+       ======================================================================== -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-40 border-b border-cyber-cyan/20 bg-cyber-bg/85 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand Emblem -->
+        <a href="#hero" class="flex items-center gap-2.5 group focus:outline-none">
+          <div class="w-8 h-8 clip-cyber-sm bg-cyber-acid/15 border border-cyber-acid flex items-center justify-center group-hover:bg-cyber-acid/30 transition">
+            <span class="font-display font-black text-cyber-acid text-sm">A</span>
+          </div>
+          <div>
+            <span class="font-display font-bold tracking-wider text-sm sm:text-base text-white group-hover:text-cyber-cyan transition">AROJIT.OS</span>
+            <span class="font-mono text-[10px] text-cyber-acid ml-1.5 px-1.5 py-0.5 border border-cyber-acid/40 bg-cyber-acid/10">v2.0</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-1">
+          <a href="#identity" data-nav="identity" class="nav-link px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-cyber-muted hover:text-cyber-cyan transition">Identity</a>
+          <a href="#projects" data-nav="projects" class="nav-link px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-cyber-muted hover:text-cyber-cyan transition">Projects</a>
+          <a href="#telemetry" data-nav="telemetry" class="nav-link px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-cyber-muted hover:text-cyber-cyan transition">Telemetry</a>
+          <a href="#missions" data-nav="missions" class="nav-link px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-cyber-muted hover:text-cyber-cyan transition">Missions</a>
+          <a href="#achievements" data-nav="achievements" class="nav-link px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-cyber-muted hover:text-cyber-cyan transition">Achievements</a>
+          <a href="#tech-galaxy" data-nav="tech-galaxy" class="nav-link px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-cyber-muted hover:text-cyber-cyan transition">Tech Galaxy</a>
+          <a href="#comms" data-nav="comms" class="nav-link px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-cyber-muted hover:text-cyber-cyan transition">Comms</a>
+        </nav>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false"
+                class="lg:hidden p-2 border border-cyber-cyan/40 text-cyber-cyan hover:bg-cyber-cyan/10 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path id="menu-icon-path" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-cyber-cyan/20 bg-cyber-deep/95 backdrop-blur-lg">
+      <div class="px-4 py-3 space-y-1">
+        <a href="#identity" class="mobile-nav-link block px-3 py-2.5 font-mono text-xs uppercase tracking-widest text-cyber-text hover:bg-cyber-cyan/10 hover:text-cyber-cyan">01 // Identity</a>
+        <a href="#projects" class="mobile-nav-link block px-3 py-2.5 font-mono text-xs uppercase tracking-widest text-cyber-text hover:bg-cyber-cyan/10 hover:text-cyber-cyan">02 // Projects</a>
+        <a href="#telemetry" class="mobile-nav-link block px-3 py-2.5 font-mono text-xs uppercase tracking-widest text-cyber-text hover:bg-cyber-cyan/10 hover:text-cyber-cyan">03 // Telemetry</a>
+        <a href="#missions" class="mobile-nav-link block px-3 py-2.5 font-mono text-xs uppercase tracking-widest text-cyber-text hover:bg-cyber-cyan/10 hover:text-cyber-cyan">04 // Missions</a>
+        <a href="#achievements" class="mobile-nav-link block px-3 py-2.5 font-mono text-xs uppercase tracking-widest text-cyber-text hover:bg-cyber-cyan/10 hover:text-cyber-cyan">05 // Achievements</a>
+        <a href="#tech-galaxy" class="mobile-nav-link block px-3 py-2.5 font-mono text-xs uppercase tracking-widest text-cyber-text hover:bg-cyber-cyan/10 hover:text-cyber-cyan">06 // Tech Galaxy</a>
+        <a href="#comms" class="mobile-nav-link block px-3 py-2.5 font-mono text-xs uppercase tracking-widest text-cyber-text hover:bg-cyber-cyan/10 hover:text-cyber-cyan">07 // Comms</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========================================================================
+         2. OPENING SCENE HERO (CYBERPUNK: EDGERUNNERS ANIME OPENING)
+         ======================================================================== -->
+    <section id="hero" class="relative min-h-screen flex items-center pt-20 pb-16 overflow-hidden">
+      <!-- Animated Night City Skyline Canvas -->
+      <canvas id="nightcity-canvas" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
+      <!-- Atmospheric Gradient Vignette -->
+      <div class="absolute inset-0 bg-gradient-to-b from-cyber-bg/50 via-transparent to-cyber-bg pointer-events-none" aria-hidden="true"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          <!-- Left Column: Protagonist Identity & Actions -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 border border-cyber-acid/50 bg-cyber-acid/10 font-mono text-xs text-cyber-acid tracking-widest uppercase">
+              <span class="w-2 h-2 bg-cyber-acid animate-pulse"></span>
+              NEURAL LINK ESTABLISHED // NIGHT CITY DEV SECTOR
+            </div>
+
+            <div>
+              <p class="font-mono text-xs sm:text-sm text-cyber-cyan tracking-[0.25em] uppercase mb-2">
+                [ SUBJECT_01 // SOFTWARE ENGINEER ]
+              </p>
+              <h1 class="font-display font-black text-4xl sm:text-6xl lg:text-7xl tracking-tight text-white glitch-text leading-none">
+                AROJIT PAUL
+              </h1>
+            </div>
+
+            <!-- Animated Typing Subtitle -->
+            <div class="h-10 flex items-center">
+              <span class="font-mono text-cyber-magenta mr-2 text-lg">&gt;_</span>
+              <span id="typing-role" class="font-cyber font-bold text-xl sm:text-2xl text-cyber-cyan tracking-wide"></span>
+              <span class="typing-cursor" aria-hidden="true"></span>
+            </div>
+
+            <p class="text-base sm:text-lg text-cyber-muted max-w-xl leading-relaxed border-l-2 border-cyber-magenta pl-4 bg-cyber-deep/50 py-2">
+              I'm Arojit — a developer who enjoys building systems, experimenting with AI, and understanding what happens behind the code.
+            </p>
+
+            <!-- Hero CTAs -->
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="#identity"
+                 class="sandevistan-btn clip-cyber-btn inline-flex items-center gap-2.5 px-6 py-3.5 bg-cyber-cyan text-cyber-bg font-display font-bold text-xs sm:text-sm tracking-widest uppercase hover:bg-cyber-acid transition">
+                <span>EXPLORE MY UNIVERSE</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                </svg>
+              </a>
+
+              <a id="hero-github-btn" href="https://github.com/Arojit45" target="_blank" rel="noopener noreferrer"
+                 class="sandevistan-btn clip-cyber-btn inline-flex items-center gap-2.5 px-6 py-3.5 bg-cyber-card/90 border border-cyber-magenta text-cyber-text font-display font-bold text-xs sm:text-sm tracking-widest uppercase hover:bg-cyber-magenta/20 hover:text-white transition">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                <span>VIEW MY GITHUB</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Cyberpunk: Edgerunners Character Showcase -->
+          <div class="lg:col-span-5 relative flex flex-col items-center justify-center">
+            <!-- Glowing Anime Speech Bubble -->
+            <div class="animate-speech-float relative z-20 mb-3 self-start sm:self-center lg:self-start lg:-ml-4">
+              <div class="clip-cyber-sm bg-cyber-card/95 border border-cyber-cyan px-4 py-2.5 shadow-[0_0_20px_rgba(0,245,255,0.28)]">
+                <p class="font-cyber text-sm sm:text-base text-white font-semibold">
+                  "Hey! Welcome to my digital universe."
+                </p>
+              </div>
+              <div class="w-3 h-3 bg-cyber-card border-r border-b border-cyber-cyan rotate-45 -mt-1.5 ml-10"></div>
+            </div>
+
+            <!-- Character Frame -->
+            <div class="relative w-full max-w-sm aspect-[4/5] flex items-center justify-center">
+              <!-- Neon Halo Ring Behind Character -->
+              <div class="absolute inset-6 rounded-full bg-gradient-to-tr from-cyber-cyan/20 via-cyber-purple/15 to-cyber-magenta/20 blur-2xl pointer-events-none"></div>
+
+              <!-- User's Real PNG Avatar (attempts to load /images/arojit-cyberpunk-avatar.png) -->
+              <img id="hero-avatar-img"
+                   src="/images/arojit-cyberpunk-avatar.png"
+                   alt="Arojit Paul Cyberpunk Anime Avatar"
+                   class="hidden relative z-10 w-full h-full object-contain drop-shadow-[0_0_24px_rgba(0,245,255,0.4)] animate-char-idle" />
+
+              <!-- Custom Studio Trigger / Cyberpunk: Edgerunners Animated SVG Fallback (crafted to resemble Arojit) -->
+              <div id="hero-avatar-svg-fallback" class="relative z-10 w-full h-full flex items-center justify-center animate-char-idle">
+                <svg viewBox="0 0 360 440" class="w-full h-full drop-shadow-[0_0_18px_rgba(0,245,255,0.35)]" role="img" aria-label="Cyberpunk Edgerunners stylized avatar of Arojit Paul waving hello">
+                  <defs>
+                    <linearGradient id="jacketAcid" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#C7FF00" />
+                      <stop offset="100%" stop-color="#84CC16" />
+                    </linearGradient>
+                    <linearGradient id="jacketDark" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#1E293B" />
+                      <stop offset="100%" stop-color="#0B1020" />
+                    </linearGradient>
+                    <linearGradient id="neonRim" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#00F5FF" />
+                      <stop offset="100%" stop-color="#FF2BD6" />
+                    </linearGradient>
+                    <linearGradient id="skinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#D4956A" />
+                      <stop offset="100%" stop-color="#A66B44" />
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Holographic Hex Backdrop -->
+                  <polygon points="180,25 315,100 315,280 180,355 45,280 45,100" fill="rgba(11,16,32,0.55)" stroke="url(#neonRim)" stroke-width="2" stroke-dasharray="10 6" />
+
+                  <!-- Waving Right Arm (Animated Group) -->
+                  <g class="animate-arm-wave">
+                    <!-- Upper sleeve -->
+                    <path d="M235 255 L292 205 L312 228 L255 288 Z" fill="url(#jacketAcid)" stroke="#070914" stroke-width="3" />
+                    <!-- Cyber cuff -->
+                    <path d="M286 200 L314 228 L302 240 L274 212 Z" fill="#11182B" stroke="#00F5FF" stroke-width="2" />
+                    <!-- Hand waving -->
+                    <path d="M298 195 C306 175, 322 178, 320 198 L332 184 C338 180, 344 188, 336 198 L342 195 C348 194, 348 204, 338 210 L322 224 C312 230, 298 222, 296 208 Z" fill="url(#skinGrad)" stroke="#070914" stroke-width="2.5" />
+                  </g>
+
+                  <!-- Torso / Edgerunners High-Collar Tech Jacket -->
+                  <path d="M85 420 L102 252 L145 232 L215 232 L258 252 L275 420 Z" fill="url(#jacketDark)" stroke="#00F5FF" stroke-width="2.5" />
+                  <!-- Acid-Green Edgerunners Shoulder & Collar Panels -->
+                  <path d="M102 252 L138 228 L150 280 L110 295 Z" fill="url(#jacketAcid)" stroke="#070914" stroke-width="2.5" />
+                  <path d="M258 252 L222 228 L210 280 L250 295 Z" fill="url(#jacketAcid)" stroke="#070914" stroke-width="2.5" />
+                  <!-- High Tech Collar -->
+                  <path d="M132 238 L122 195 L155 212 L205 212 L238 195 L228 238 Z" fill="#11182B" stroke="#C7FF00" stroke-width="2.5" />
+                  <!-- Inner Cyber Shirt & Glowing Chest Core -->
+                  <path d="M152 240 L208 240 L198 420 L162 420 Z" fill="#070914" />
+                  <path d="M166 285 L194 285 L188 300 L172 300 Z" fill="#00F5FF" opacity="0.85" />
+                  <line x1="180" y1="300" x2="180" y2="395" stroke="#FF2BD6" stroke-width="2" stroke-dasharray="6 4" />
+
+                  <!-- Neck with Subtle Cybernetic Interface Lines -->
+                  <path d="M158 196 L158 242 L202 242 L202 196 Z" fill="url(#skinGrad)" stroke="#070914" stroke-width="2.5" />
+                  <path d="M164 214 L174 222 L174 236" fill="none" stroke="#00F5FF" stroke-width="1.5" opacity="0.85" />
+                  <circle cx="174" cy="236" r="2.2" fill="#00F5FF" />
+
+                  <!-- Head / Face (Cel-shaded Edgerunners style) -->
+                  <path d="M126 125 C126 82, 234 82, 234 125 C234 174, 212 208, 180 212 C148 208, 126 174, 126 125 Z" fill="url(#skinGrad)" stroke="#070914" stroke-width="3" />
+                  <!-- Ears -->
+                  <path d="M126 138 C116 138, 116 164, 128 166" fill="url(#skinGrad)" stroke="#070914" stroke-width="2.5" />
+                  <path d="M234 138 C244 138, 244 164, 232 166" fill="url(#skinGrad)" stroke="#070914" stroke-width="2.5" />
+
+                  <!-- Wavy Dark Hair with Cyan/Magenta Neon Rim Highlights (matching Arojit's hair) -->
+                  <path d="M118 136 C110 92, 134 62, 182 60 C226 58, 250 86, 242 134 C246 150, 238 168, 230 172 C234 148, 232 118, 216 106 C198 92, 165 98, 146 112 C132 122, 128 148, 130 170 C120 166, 114 150, 118 136 Z" fill="#0B0F1A" stroke="#070914" stroke-width="2.5" />
+                  <!-- Wavy Front Hair Locks -->
+                  <path d="M132 114 C146 98, 174 92, 198 104 C212 110, 224 114, 232 122 C216 122, 200 114, 182 116 C164 118, 148 124, 134 124 Z" fill="#0B0F1A" />
+                  <!-- Neon Cyan & Magenta Rim Light on Hair -->
+                  <path d="M124 102 C136 74, 168 62, 204 66" fill="none" stroke="#00F5FF" stroke-width="2.5" stroke-linecap="round" opacity="0.9" />
+                  <path d="M226 84 C240 100, 244 122, 238 142" fill="none" stroke="#FF2BD6" stroke-width="2.5" stroke-linecap="round" opacity="0.85" />
+
+                  <!-- Eyebrows -->
+                  <path d="M142 132 Q156 125 170 131" fill="none" stroke="#0B0F1A" stroke-width="3.5" stroke-linecap="round" />
+                  <path d="M190 131 Q204 125 218 132" fill="none" stroke="#0B0F1A" stroke-width="3.5" stroke-linecap="round" />
+
+                  <!-- Confident Expressive Anime Eyes -->
+                  <ellipse cx="156" cy="144" rx="10" ry="6.5" fill="#FFFFFF" stroke="#070914" stroke-width="2" />
+                  <circle cx="157" cy="144" r="4.5" fill="#1E1B4B" />
+                  <circle cx="159" cy="142.5" r="1.6" fill="#00F5FF" />
+
+                  <ellipse cx="204" cy="144" rx="10" ry="6.5" fill="#FFFFFF" stroke="#070914" stroke-width="2" />
+                  <circle cx="203" cy="144" r="4.5" fill="#1E1B4B" />
+                  <circle cx="205" cy="142.5" r="1.6" fill="#00F5FF" />
+
+                  <!-- Nose -->
+                  <path d="M180 144 L176 164 L184 166" fill="none" stroke="#6B3E26" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+
+                  <!-- Signature Mustache & Light Chin Beard (matching Arojit's look) -->
+                  <path d="M160 177 C168 170, 176 171, 180 174 C184 171, 192 170, 200 177 C192 179, 184 178, 180 176 C176 178, 168 179, 160 177 Z" fill="#0B0F1A" />
+                  <!-- Confident Friendly Smile -->
+                  <path d="M168 183 Q180 191 192 183" fill="none" stroke="#5C2D1E" stroke-width="2.5" stroke-linecap="round" />
+                  <!-- Light Chin Goatee -->
+                  <path d="M170 200 Q180 207 190 200 Q186 209 180 210 Q174 209 170 200 Z" fill="#0B0F1A" opacity="0.85" />
+
+                  <!-- Subtle Cyber Cheek Accent -->
+                  <line x1="214" y1="158" x2="224" y2="158" stroke="#00F5FF" stroke-width="1.5" opacity="0.7" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Interactive Local Avatar Preview Control -->
+            <div class="mt-2 flex flex-col items-center gap-1.5 z-20">
+              <label for="avatar-upload-input"
+                     class="cursor-pointer inline-flex items-center gap-2 px-3.5 py-1.5 clip-cyber-sm bg-cyber-card/90 border border-cyber-cyan/40 hover:border-cyber-acid text-xs font-mono text-cyber-cyan hover:text-cyber-acid transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                </svg>
+                <span>Preview Local Avatar (.PNG)</span>
+              </label>
+              <input id="avatar-upload-input" type="file" accept="image/*" class="hidden" />
+              <span class="font-mono text-[10px] text-cyber-muted">Asset slot: /images/arojit-cyberpunk-avatar.png</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Futuristic Scroll-Down Indicator -->
+      <a href="#identity" aria-label="Scroll to Identity Database"
+         class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1.5 group">
+        <span class="font-mono text-[10px] tracking-[0.3em] uppercase text-cyber-cyan/80 group-hover:text-cyber-acid transition">SCROLL TO INITIALIZE</span>
+        <div class="w-5 h-9 rounded-full border border-cyber-cyan/60 flex justify-center p-1">
+          <div class="w-1 h-2 bg-cyber-acid rounded-full animate-bounce"></div>
+        </div>
+      </a>
+    </section>
+
+    <!-- ========================================================================
+         3. IDENTITY DATABASE ("IDENTITY DATABASE // SUBJECT: AROJIT PAUL")
+         ======================================================================== -->
+    <section id="identity" class="relative py-24 cyber-grid border-t border-cyber-cyan/15">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="mb-12">
+          <p class="font-mono text-xs text-cyber-magenta tracking-[0.25em] uppercase mb-2">[ SECTOR_01 // CHARACTER DOSSIER ]</p>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl text-white tracking-wide">
+            IDENTITY DATABASE <span class="text-cyber-cyan">//</span> SUBJECT: AROJIT PAUL
+          </h2>
+        </div>
+
+        <!-- Holographic Terminal Bio Panel -->
+        <div class="holo-card clip-cyber p-6 sm:p-8 mb-10">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-cyber-cyan/20">
+            <div class="flex items-center gap-2 font-mono text-xs text-cyber-cyan">
+              <span class="w-2.5 h-2.5 bg-cyber-acid"></span>
+              <span>TERMINAL // SUBJECT_PROFILE.LOG</span>
+            </div>
+            <span class="font-mono text-xs text-cyber-muted">B.TECH CSE // CLASS OF 2027</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 text-cyber-muted leading-relaxed text-sm sm:text-base">
+            <div class="lg:col-span-8 space-y-4">
+              <p class="text-cyber-text">
+                I am a backend-focused developer and final-year <span class="text-cyber-cyan font-semibold">B.Tech Computer Science and Engineering</span> student, graduating in <span class="text-cyber-acid font-mono">2027</span>.
+              </p>
+              <p>
+                My primary engineering focus is <span class="text-white font-medium">Java, Spring Boot, backend development, microservices, secure REST APIs, and scalable application architecture</span>. I also enjoy building complete full-stack applications using <span class="text-white font-medium">React and the MERN stack</span>.
+              </p>
+              <p>
+                Recently, I have been increasingly exploring <span class="text-cyber-magenta font-medium">AI engineering</span> — specifically LLM-powered applications, RAG, embeddings, conversational memory, AI agents, context-aware code analysis, and intelligent tutoring systems. I enjoy going deeper than simply integrating an API: I want to understand the engineering behind AI systems, backend reliability, data flow, security, and application architecture.
+              </p>
+            </div>
+            <div class="lg:col-span-4 bg-cyber-deep/80 border border-cyber-cyan/20 p-4 font-mono text-xs space-y-2.5">
+              <div class="flex justify-between"><span class="text-cyber-muted">ROLE_FOCUS:</span><span class="text-cyber-cyan">Backend + AI + Full-Stack</span></div>
+              <div class="flex justify-between"><span class="text-cyber-muted">DEGREE:</span><span class="text-white">B.Tech CSE (2027)</span></div>
+              <div class="flex justify-between"><span class="text-cyber-muted">PRIMARY_CORE:</span><span class="text-cyber-acid">Java / Spring Boot</span></div>
+              <div class="flex justify-between"><span class="text-cyber-muted">LAB_MODE:</span><span class="text-cyber-magenta">LLMs / RAG / Agents</span></div>
+              <div class="flex justify-between"><span class="text-cyber-muted">STATUS:</span><span class="text-emerald-400">OPEN TO OPPORTUNITIES</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Three Animated Capability Panels -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+          <!-- 01 -->
+          <div class="holo-card clip-cyber-sm p-6 border-t-2 border-t-cyber-cyan">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-display font-black text-2xl text-cyber-cyan">01</span>
+              <span class="font-mono text-[10px] px-2 py-0.5 border border-cyber-cyan/40 text-cyber-cyan bg-cyber-cyan/10">CORE ENGINE</span>
+            </div>
+            <h3 class="font-cyber font-bold text-lg text-white mb-3">JAVA FULL-STACK ENGINEERING</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 text-xs font-mono bg-cyber-deep border border-cyber-cyan/30 text-cyber-text">Java 17</span>
+              <span class="px-2.5 py-1 text-xs font-mono bg-cyber-deep border border-cyber-cyan/30 text-cyber-text">Spring Boot</span>
+              <span class="px-2.5 py-1 text-xs font-mono bg-cyber-deep border border-cyber-cyan/30 text-cyber-text">Spring Security</span>
+              <span class="px-2.5 py-1 text-xs font-mono bg-cyber-deep border border-cyber-cyan/30 text-cyber-text">Spring Cloud</span>
+              <span class="px-2.5 py-1 text-xs font-mono bg-cyber-deep border border-cyber-cyan/30 text-cyber-text">Hibernate</span>
+              <span class="px-2.5 py-1 text-xs font-mono bg-cyber-deep border border-cyber-cyan/30 text-cyber-text">REST APIs</span>
+              <span class="px-2.5 py-1 text-xs font-mono bg-cyber-deep border border-cyber-cyan/30 text-cyber-text">Microservices</span>
+              <span class="px-2.5 py-1 text-xs font-mono bg-cyber-deep border border-cyber-cyan/30 text-cyber-text">PostgreSQL</span>
+              <span class="px-2.5 py-1 text-xs font-mono bg-cyber-deep border border-cyber-cyan/30 text-cyber-text">React</span>
+            </div>
+          </div>
+
+          <!-- 02 -->
+          <div class="holo-card clip-cyber-sm p-6 border-t-2 border-t-cyber-magenta">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-display font-black text-2xl text-cyber-magenta">02</span>
+              <span class="font-mono text-[10px] px-2 py-0.5 border border-cyber-magenta/40 text-cyber-magenta bg-cyber-magenta/10">NEURAL LAB</span>
+            </div>
+            <h3 class="font-cyber font-bold text-lg text-white mb-3">AI ENGINEERING LAB</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 text-xs font-mono bg-cyber-deep border border-cyber-magenta/30 text-cyber-text">LLMs</span>
+              <span class="px-2.5 py-1 text-xs font-mono bg-cyber-deep border border-cyber-magenta/30 text-cyber-text">Llama</span>
+              <span class="px-2.5 py-1 text-xs font-mono bg-cyber-deep border border-cyber-magenta/30 text-cyber-text">RAG</span>
+              <span class="px-2.5 py-1 text-xs font-mono bg-cyber-deep border border-cyber-magenta/30 text-cyber-text">Embeddings</span>
+              <span class="px-2.5 py-1 text-xs font-mono bg-cyber-deep border border-cyber-magenta/30 text-cyber-text">Spring AI</span>
+              <span class="px-2.5 py-1 text-xs font-mono bg-cyber-deep border border-cyber-magenta/30 text-cyber-text">Gemini API</span>
+              <span class="px-2.5 py-1 text-xs font-mono bg-cyber-deep border border-cyber-magenta/30 text-cyber-text">OpenAI APIs</span>
+              <span class="px-2.5 py-1 text-xs font-mono bg-cyber-deep border border-cyber-magenta/30 text-cyber-text">Conversational Memory</span>
+              <span class="px-2.5 py-1 text-xs font-mono bg-cyber-deep border border-cyber-magenta/30 text-cyber-text">AI Applications</span>
+            </div>
+          </div>
+
+          <!-- 03 -->
+          <div class="holo-card clip-cyber-sm p-6 border-t-2 border-t-cyber-acid">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-display font-black text-2xl text-cyber-acid">03</span>
+              <span class="font-mono text-[10px] px-2 py-0.5 border border-cyber-acid/40 text-cyber-acid bg-cyber-acid/10">FULL-STACK</span>
+            </div>
+            <h3 class="font-cyber font-bold text-lg text-white mb-3">MERN STACK DEVELOPMENT</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 text-xs font-mono bg-cyber-deep border border-cyber-acid/30 text-cyber-text">MongoDB</span>
+              <span class="px-2.5 py-1 text-xs font-mono bg-cyber-deep border border-cyber-acid/30 text-cyber-text">Express.js</span>
+              <span class="px-2.5 py-1 text-xs font-mono bg-cyber-deep border border-cyber-acid/30 text-cyber-text">React</span>
+              <span class="px-2.5 py-1 text-xs font-mono bg-cyber-deep border border-cyber-acid/30 text-cyber-text">Node.js</span>
+              <span class="px-2.5 py-1 text-xs font-mono bg-cyber-deep border border-cyber-acid/30 text-cyber-text">JavaScript</span>
+              <span class="px-2.5 py-1 text-xs font-mono bg-cyber-deep border border-cyber-acid/30 text-cyber-text">TypeScript</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Currently Exploring -->
+        <div class="holo-card clip-cyber-sm p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h3 class="font-display font-bold text-sm sm:text-base tracking-widest text-cyber-acid uppercase">
+              CURRENTLY EXPLORING // ACTIVE RESEARCH TOPICS
+            </h3>
+            <span class="font-mono text-[11px] text-cyber-muted">Honest Learning &amp; Exploration Track</span>
+          </div>
+          <div class="flex flex-wrap gap-2.5" id="exploring-pills"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         4. PROJECT UNIVERSE (SCROLL-DIRECTION-AWARE DOSSIER SHOWCASE)
+         ======================================================================== -->
+    <section id="projects" class="relative py-24 bg-cyber-deep/60 border-t border-cyber-cyan/15">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div>
+            <p class="font-mono text-xs text-cyber-cyan tracking-[0.25em] uppercase mb-2">[ SECTOR_02 // CLASSIFIED MISSION DOSSIERS ]</p>
+            <h2 class="font-display font-bold text-2xl sm:text-4xl text-white tracking-wide">
+              PROJECT UNIVERSE
+            </h2>
+          </div>
+          <p class="font-mono text-xs text-cyber-muted max-w-md">
+            Scroll down to automatically decrypt dossiers, or click any dossier header to manually toggle. Only one active dossier stays expanded at a time.
+          </p>
+        </div>
+
+        <!-- Featured Project Dossiers Container -->
+        <div id="featured-projects-container" class="space-y-6"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         5. GITHUB NEURAL NETWORK ("LIVE DEVELOPER TELEMETRY")
+         ======================================================================== -->
+    <section id="telemetry" class="relative py-24 cyber-grid border-t border-cyber-cyan/15">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12">
+          <p class="font-mono text-xs text-cyber-acid tracking-[0.25em] uppercase mb-2">[ SECTOR_03 // REAL-TIME REPOSITORY FEED ]</p>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl text-white tracking-wide">
+            GITHUB NEURAL NETWORK <span class="text-cyber-cyan">//</span> LIVE DEVELOPER TELEMETRY
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+          <!-- GitHub Stats Panel -->
+          <div class="holo-card clip-cyber-sm p-5">
+            <div class="flex items-center justify-between mb-3 font-mono text-xs text-cyber-cyan">
+              <span>PANEL_01 // PROFILE_STATISTICS</span>
+              <span class="text-cyber-acid">@Arojit45</span>
+            </div>
+            <div class="min-h-[170px] flex items-center justify-center bg-cyber-deep/70 border border-cyber-cyan/15 p-3">
+              <img src="https://github-readme-stats.vercel.app/api?username=Arojit45&show_icons=true&bg_color=0B1020&title_color=00F5FF&text_color=F8FAFC&icon_color=FF2BD6&border_color=1E293B&hide_border=true"
+                   alt="Arojit45 GitHub Statistics"
+                   loading="lazy"
+                   class="w-full h-auto max-h-48 object-contain"
+                   onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+              <div class="hidden text-center p-4 font-mono text-xs text-cyber-muted">
+                <p class="text-cyber-cyan mb-1">TELEMETRY WIDGET TEMPORARILY OFFLINE</p>
+                <a href="https://github.com/Arojit45" target="_blank" rel="noopener noreferrer" class="underline text-cyber-acid">Inspect live profile on GitHub →</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- GitHub Streak Panel -->
+          <div class="holo-card clip-cyber-sm p-5">
+            <div class="flex items-center justify-between mb-3 font-mono text-xs text-cyber-magenta">
+              <span>PANEL_02 // CONTRIBUTION_STREAK</span>
+              <span class="text-cyber-cyan">LIVE SYNC</span>
+            </div>
+            <div class="min-h-[170px] flex items-center justify-center bg-cyber-deep/70 border border-cyber-magenta/15 p-3">
+              <img src="https://streak-stats.demolab.com?user=Arojit45&theme=tokyonight&background=0B1020&ring=00F5FF&fire=FF2BD6&currStreakLabel=C7FF00&hide_border=true"
+                   alt="Arojit45 GitHub Contribution Streak"
+                   loading="lazy"
+                   class="w-full h-auto max-h-48 object-contain"
+                   onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+              <div class="hidden text-center p-4 font-mono text-xs text-cyber-muted">
+                <p class="text-cyber-magenta mb-1">STREAK TELEMETRY TEMPORARILY OFFLINE</p>
+                <a href="https://github.com/Arojit45" target="_blank" rel="noopener noreferrer" class="underline text-cyber-acid">View contributions on GitHub →</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Top Languages Panel -->
+          <div class="holo-card clip-cyber-sm p-5">
+            <div class="flex items-center justify-between mb-3 font-mono text-xs text-cyber-purple">
+              <span>PANEL_03 // LANGUAGE_MATRIX</span>
+              <span class="text-cyber-muted">COMPACT</span>
+            </div>
+            <div class="min-h-[170px] flex items-center justify-center bg-cyber-deep/70 border border-cyber-purple/20 p-3">
+              <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Arojit45&layout=compact&bg_color=0B1020&title_color=00F5FF&text_color=F8FAFC&hide_border=true"
+                   alt="Arojit45 Most Used Languages"
+                   loading="lazy"
+                   class="w-full h-auto max-h-48 object-contain"
+                   onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+              <div class="hidden text-center p-4 font-mono text-xs text-cyber-muted">
+                <p class="text-cyber-purple mb-1">LANGUAGE MATRIX TEMPORARILY OFFLINE</p>
+                <a href="https://github.com/Arojit45?tab=repositories" target="_blank" rel="noopener noreferrer" class="underline text-cyber-acid">Browse repositories →</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Activity Graph Panel -->
+          <div class="holo-card clip-cyber-sm p-5">
+            <div class="flex items-center justify-between mb-3 font-mono text-xs text-cyber-acid">
+              <span>PANEL_04 // ACTIVITY_WAVEFORM</span>
+              <span class="text-cyber-cyan">30-DAY PULSE</span>
+            </div>
+            <div class="min-h-[170px] flex items-center justify-center bg-cyber-deep/70 border border-cyber-acid/20 p-3">
+              <img src="https://github-readme-activity-graph.vercel.app/graph?username=Arojit45&bg_color=0B1020&color=00F5FF&line=FF2BD6&point=C7FF00&area=true&hide_border=true"
+                   alt="Arojit45 GitHub Activity Graph"
+                   loading="lazy"
+                   class="w-full h-auto max-h-48 object-contain"
+                   onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+              <div class="hidden text-center p-4 font-mono text-xs text-cyber-muted">
+                <p class="text-cyber-acid mb-1">ACTIVITY GRAPH TEMPORARILY OFFLINE</p>
+                <a href="https://github.com/Arojit45" target="_blank" rel="noopener noreferrer" class="underline text-cyber-cyan">Open GitHub Profile →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick-Jump Key Repositories -->
+        <div class="holo-card clip-cyber-sm p-5">
+          <p class="font-mono text-xs text-cyber-cyan uppercase tracking-widest mb-3">QUICK-JUMP REPOSITORY NODES</p>
+          <div class="flex flex-wrap gap-3">
+            <a href="https://github.com/Arojit45/Parivahan_Sewa2.0" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-cyber-deep border border-cyber-cyan/35 hover:border-cyber-cyan text-xs font-mono text-white transition">Parivahan_Sewa2.0 ↗</a>
+            <a href="https://github.com/Arojit45/Student-Budget" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-cyber-deep border border-cyber-cyan/35 hover:border-cyber-cyan text-xs font-mono text-white transition">Student-Budget (ApnaBudget) ↗</a>
+            <a href="https://github.com/Arojit45/ACP-BANK" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-cyber-deep border border-cyber-cyan/35 hover:border-cyber-cyan text-xs font-mono text-white transition">ACP-BANK ↗</a>
+            <a href="https://github.com/Arojit45/FLY-RIDE" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-cyber-deep border border-cyber-cyan/35 hover:border-cyber-cyan text-xs font-mono text-white transition">FLY-RIDE ↗</a>
+            <a href="https://github.com/Arojit45/Url_Shortener_Arojit" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-cyber-deep border border-cyber-cyan/35 hover:border-cyber-cyan text-xs font-mono text-white transition">Url_Shortener_Arojit ↗</a>
+            <a href="https://github.com/Arojit45/Nature-Nexus" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-cyber-deep border border-cyber-cyan/35 hover:border-cyber-cyan text-xs font-mono text-white transition">Nature-Nexus ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         6. CAREER MISSION LOG (PROFESSIONAL EXPERIENCE TIMELINE)
+         ======================================================================== -->
+    <section id="missions" class="relative py-24 bg-cyber-deep/60 border-t border-cyber-cyan/15">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12">
+          <p class="font-mono text-xs text-cyber-magenta tracking-[0.25em] uppercase mb-2">[ SECTOR_04 // FIELD OPERATIONS ]</p>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl text-white tracking-wide">
+            CAREER MISSION LOG
+          </h2>
+        </div>
+
+        <div class="relative border-l-2 border-cyber-cyan/40 pl-6 sm:pl-10 space-y-10 ml-2">
+          <!-- Mission 01: CampusHub -->
+          <div class="relative holo-card clip-cyber-sm p-6 sm:p-8">
+            <span class="absolute -left-[35px] sm:-left-[51px] top-7 w-4 h-4 bg-cyber-acid border-2 border-cyber-bg shadow-[0_0_12px_#C7FF00]"></span>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <span class="font-mono text-xs text-cyber-acid uppercase tracking-widest">ACTIVE MISSION // FOUNDING TEAM</span>
+                <h3 class="font-display font-bold text-xl sm:text-2xl text-white mt-1">CampusHub — Backend Developer</h3>
+              </div>
+              <span class="font-mono text-xs px-3 py-1 bg-cyber-cyan/10 border border-cyber-cyan/40 text-cyber-cyan">December 2025 – Present</span>
+            </div>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-cyber-muted mt-4">
+              <li class="flex items-start gap-2"><span class="text-cyber-acid">▸</span><span>Backend service development and architecture</span></li>
+              <li class="flex items-start gap-2"><span class="text-cyber-acid">▸</span><span>Authentication &amp; role-based authorization (JWT / RBAC)</span></li>
+              <li class="flex items-start gap-2"><span class="text-cyber-acid">▸</span><span>REST API engineering (35+ endpoints)</span></li>
+              <li class="flex items-start gap-2"><span class="text-cyber-acid">▸</span><span>MongoDB schema &amp; query optimization + Redis caching</span></li>
+              <li class="flex items-start gap-2 sm:col-span-2"><span class="text-cyber-acid">▸</span><span>Serving production user traffic: 2,000+ daily users and 13,000+ peak exam-period users</span></li>
+            </ul>
+          </div>
+
+          <!-- Mission 02: Yozex -->
+          <div class="relative holo-card clip-cyber-sm p-6 sm:p-8">
+            <span class="absolute -left-[35px] sm:-left-[51px] top-7 w-4 h-4 bg-cyber-cyan border-2 border-cyber-bg shadow-[0_0_12px_#00F5FF]"></span>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <span class="font-mono text-xs text-cyber-magenta uppercase tracking-widest">COMPLETED CONTRACT // CLIENT DELIVERY</span>
+                <h3 class="font-display font-bold text-xl sm:text-2xl text-white mt-1">Yozex — Freelance Web Developer</h3>
+              </div>
+              <span class="font-mono text-xs px-3 py-1 bg-cyber-magenta/10 border border-cyber-magenta/40 text-cyber-magenta">October 2025 – November 2025</span>
+            </div>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-cyber-muted mt-4">
+              <li class="flex items-start gap-2"><span class="text-cyber-cyan">▸</span><span>Built a production website for startup client <strong class="text-white">gartak.com</strong></span></li>
+              <li class="flex items-start gap-2"><span class="text-cyber-cyan">▸</span><span>Developed 20+ REST APIs</span></li>
+              <li class="flex items-start gap-2"><span class="text-cyber-cyan">▸</span><span>Integrated frontend components seamlessly with backend services</span></li>
+              <li class="flex items-start gap-2"><span class="text-cyber-cyan">▸</span><span>Contributed to reducing development time by <strong class="text-cyber-acid">30%</strong></span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ========================================================================
+             7. SIDE QUESTS (COMPACT HOLOGRAPHIC REPOSITORY GRID)
+             ======================================================================== -->
+        <div class="mt-20">
+          <div class="mb-8">
+            <p class="font-mono text-xs text-cyber-cyan tracking-[0.25em] uppercase mb-1">[ BONUS NODES // SIDE QUESTS ]</p>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-white">ADDITIONAL REPOSITORIES</h3>
+          </div>
+          <div id="side-quests-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         8. ACHIEVEMENT UNLOCKED
+         ======================================================================== -->
+    <section id="achievements" class="relative py-24 cyber-grid border-t border-cyber-cyan/15">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12">
+          <p class="font-mono text-xs text-cyber-acid tracking-[0.25em] uppercase mb-2">[ SECTOR_05 // MILESTONES VERIFIED ]</p>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl text-white tracking-wide">
+            ACHIEVEMENT UNLOCKED
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Achievement 1 -->
+          <div class="holo-card clip-cyber-sm p-6 flex flex-col justify-between border-b-2 border-b-cyber-acid">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-3xl" aria-hidden="true">🏆</span>
+                <span class="font-mono text-[10px] px-2 py-0.5 bg-cyber-acid/15 border border-cyber-acid/50 text-cyber-acid">LEGENDARY</span>
+              </div>
+              <h3 class="font-display font-bold text-base text-white mb-2">SMART INDIA HACKATHON 2024</h3>
+              <p class="text-sm text-cyber-muted">Finalist — selected among <span class="text-cyber-acid font-semibold">75,000+ teams</span> nationwide.</p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-cyber-cyan/15 font-mono text-[10px] text-cyber-cyan">UNLOCKED // NATIONAL FINALIST</div>
+          </div>
+
+          <!-- Achievement 2 -->
+          <div class="holo-card clip-cyber-sm p-6 flex flex-col justify-between border-b-2 border-b-cyber-magenta">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-3xl" aria-hidden="true">🥉</span>
+                <span class="font-mono text-[10px] px-2 py-0.5 bg-cyber-magenta/15 border border-cyber-magenta/50 text-cyber-magenta">EPIC TIER</span>
+              </div>
+              <h3 class="font-display font-bold text-base text-white mb-2">NIRMITI 2024</h3>
+              <p class="text-sm text-cyber-muted">Achieved <span class="text-cyber-magenta font-semibold">3rd Place</span> for innovative problem-solving and teamwork.</p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-cyber-cyan/15 font-mono text-[10px] text-cyber-magenta">UNLOCKED // PODIUM FINISH</div>
+          </div>
+
+          <!-- Achievement 3 -->
+          <div class="holo-card clip-cyber-sm p-6 flex flex-col justify-between border-b-2 border-b-cyber-cyan">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-3xl" aria-hidden="true">🧠</span>
+                <span class="font-mono text-[10px] px-2 py-0.5 bg-cyber-cyan/15 border border-cyber-cyan/50 text-cyber-cyan">ALGORITHMIC</span>
+              </div>
+              <h3 class="font-display font-bold text-base text-white mb-2">DSA MILESTONE</h3>
+              <p class="text-sm text-cyber-muted">Solved <span class="text-cyber-cyan font-semibold">300+</span> Data Structures &amp; Algorithms problems across LeetCode and GeeksforGeeks.</p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-cyber-cyan/15 font-mono text-[10px] text-cyber-cyan">UNLOCKED // 300+ SOLVED</div>
+          </div>
+
+          <!-- Achievement 4 -->
+          <div class="holo-card clip-cyber-sm p-6 flex flex-col justify-between border-b-2 border-b-cyber-purple">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-3xl" aria-hidden="true">🎓</span>
+                <span class="font-mono text-[10px] px-2 py-0.5 bg-cyber-purple/15 border border-cyber-purple/50 text-cyber-purple">ACADEMIC</span>
+              </div>
+              <h3 class="font-display font-bold text-base text-white mb-2">B.TECH IN CSE</h3>
+              <p class="text-sm text-cyber-muted">Regent Education and Research Foundation. Expected <span class="text-white font-semibold">2027</span> • CGPA: <span class="text-cyber-acid font-mono">8.0/10</span></p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-cyber-cyan/15 font-mono text-[10px] text-cyber-purple">STATUS // IN PROGRESS</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         9. TECHNOLOGY GALAXY (INTERACTIVE CONSTELLATION & SKILL MAP)
+         ======================================================================== -->
+    <section id="tech-galaxy" class="relative py-24 bg-cyber-deep/70 border-t border-cyber-cyan/15">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <p class="font-mono text-xs text-cyber-cyan tracking-[0.25em] uppercase mb-2">[ SECTOR_06 // INTERACTIVE SKILL CONSTELLATION ]</p>
+            <h2 class="font-display font-bold text-2xl sm:text-4xl text-white tracking-wide">
+              TECHNOLOGY GALAXY
+            </h2>
+          </div>
+          <div class="flex items-center gap-3 font-mono text-[11px]">
+            <span class="px-2 py-0.5 border border-cyber-cyan/50 text-cyber-cyan bg-cyber-cyan/10">CORE</span>
+            <span class="px-2 py-0.5 border border-cyber-acid/50 text-cyber-acid bg-cyber-acid/10">HANDS-ON</span>
+            <span class="px-2 py-0.5 border border-cyber-magenta/50 text-cyber-magenta bg-cyber-magenta/10">EXPLORING</span>
+          </div>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div id="tech-category-tabs" class="flex flex-wrap gap-2 mb-8"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Interactive Skill Nodes Grid -->
+          <div class="lg:col-span-8 holo-card clip-cyber p-6">
+            <div id="tech-nodes-container" class="flex flex-wrap gap-3"></div>
+          </div>
+
+          <!-- Holographic Inspector Panel -->
+          <div class="lg:col-span-4 holo-card clip-cyber p-6 border-cyber-magenta/40 sticky top-24">
+            <p class="font-mono text-[10px] text-cyber-magenta tracking-widest uppercase mb-2">NODE INSPECTOR // CLICK OR HOVER A SKILL</p>
+            <div id="tech-inspector">
+              <h3 id="inspector-name" class="font-display font-bold text-2xl text-white">Java 17</h3>
+              <div class="flex items-center gap-2 mt-2 mb-4">
+                <span id="inspector-level" class="font-mono text-[11px] px-2.5 py-0.5 border border-cyber-cyan text-cyber-cyan bg-cyber-cyan/10">CORE</span>
+                <span id="inspector-category" class="font-mono text-[11px] text-cyber-muted">CORE LANGUAGE SYSTEMS</span>
+              </div>
+              <p id="inspector-desc" class="text-sm text-cyber-muted leading-relaxed mb-5">
+                Primary backend language used for microservices, REST APIs, and scalable server-side systems.
+              </p>
+              <div>
+                <p class="font-mono text-[10px] text-cyber-acid uppercase tracking-widest mb-2">CONNECTED PROJECTS</p>
+                <div id="inspector-projects" class="flex flex-wrap gap-2"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         10. COMMUNICATION PORTAL ("OPEN A COMMUNICATION CHANNEL")
+         ======================================================================== -->
+    <section id="comms" class="relative py-24 cyber-grid border-t border-cyber-cyan/15">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <p class="font-mono text-xs text-cyber-magenta tracking-[0.25em] uppercase mb-2">[ SECTOR_07 // DIRECT UPLINK ]</p>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl text-white tracking-wide mb-4">
+            OPEN A COMMUNICATION CHANNEL
+          </h2>
+          <p class="text-cyber-muted text-base sm:text-lg">
+            Have an interesting project, an engineering challenge, or an opportunity to collaborate? Let's connect.
+          </p>
+        </div>
+
+        <div id="social-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       11. ENDING SCENE ("END OF TRANSMISSION")
+       ======================================================================== -->
+  <footer class="relative overflow-hidden border-t border-cyber-cyan/25 bg-cyber-bg pt-20 pb-14">
+    <!-- Subtle Skyline Silhouette -->
+    <div class="absolute inset-x-0 bottom-0 h-32 opacity-25 pointer-events-none" aria-hidden="true"
+         style="background: repeating-linear-gradient(90deg, #0B1020 0px, #0B1020 30px, #11182B 30px, #11182B 58px, #070914 58px, #070914 75px); mask-image: linear-gradient(to top, black, transparent);">
+    </div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-5">
+      <div class="inline-flex items-center gap-2 px-3 py-1 border border-cyber-magenta/50 bg-cyber-magenta/10 font-mono text-xs text-cyber-magenta tracking-[0.25em]">
+        <span class="w-2 h-2 bg-cyber-magenta animate-ping"></span>
+        END OF TRANSMISSION
+      </div>
+
+      <p class="font-cyber font-bold text-2xl sm:text-3xl text-white tracking-wide">
+        "Still building. Still breaking. Still learning."
+      </p>
+
+      <p class="font-mono text-sm text-cyber-cyan">
+        See you in the next commit.
+      </p>
+
+      <!-- Subtle Waving Character Motif -->
+      <div class="pt-4 flex flex-col items-center gap-2">
+        <div class="w-12 h-12 rounded-full border border-cyber-acid/50 bg-cyber-card flex items-center justify-center shadow-[0_0_16px_rgba(199,255,0,0.2)]">
+          <span class="font-display font-black text-cyber-acid text-lg">A</span>
+        </div>
+        <p class="font-mono text-[11px] text-cyber-muted">
+          © <span id="current-year"></span> AROJIT PAUL // CYBERPUNK DEVELOPER UNIVERSE
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       CENTRALIZED CONFIGURATION & INTERACTIVE ENGINE
+       ======================================================================== -->
+  <script>
+    /* ========================================================================
+       CENTRALIZED PROFILE CONFIG (Mirrors src/data/profile.ts)
+       Edit your URLs, Email, and WhatsApp number in ONE place here.
+       ======================================================================== */
+    const PROFILE_CONFIG = {
+      name: 'Arojit Paul',
+      avatarPath: '/images/arojit-cyberpunk-avatar.png',
+      roles: [
+        'Java Full-Stack Developer',
+        'AI Engineering Explorer',
+        'MERN Stack Developer',
+        'Microservices & Backend Systems',
+        'Building Intelligent Applications'
+      ],
+      socials: [
+        {
+          id: 'github',
+          label: 'GitHub',
+          handle: '@Arojit45',
+          url: 'https://github.com/Arojit45',
+          accent: 'cyan',
+          desc: 'Source code, microservices, and AI experiments.'
+        },
+        {
+          id: 'linkedin',
+          label: 'LinkedIn',
+          handle: 'in/arojit-paul',
+          url: 'https://linkedin.com/in/arojit-paul',
+          accent: 'blue',
+          desc: 'Professional background, education, and updates.'
+        },
+        {
+          id: 'email',
+          label: 'Email',
+          handle: 'paularijit368@gmail.com',
+          url: 'mailto:paularijit368@gmail.com',
+          accent: 'magenta',
+          desc: 'Direct channel for roles and collaborations.'
+        },
+        {
+          id: 'whatsapp',
+          label: 'WhatsApp',
+          handle: '+91 60093 35633',
+          url: 'https://wa.me/916009335633',
+          accent: 'acid',
+          desc: 'Fast chat uplink (editable in PROFILE_CONFIG).'
+        }
+      ],
+      exploringTopics: [
+        'LLM application engineering',
+        'RAG architectures and retrieval quality',
+        'Embeddings and vector search',
+        'AI agents and tool integration',
+        'AI-assisted code analysis',
+        'Prompt injection and application security',
+        'Distributed systems and backend reliability'
+      ]
+    };
+
+    /* ========================================================================
+       CENTRALIZED PROJECTS CONFIG (Mirrors src/data/projects.ts)
+       Replace ADD_*_URL placeholders with your live URLs anytime.
+       ======================================================================== */
+    const PROJECTS_CONFIG = {
+      featured: [
+        {
+          id: 'beacon',
+          code: 'PROJECT 01 // FLAGSHIP',
+          title: 'BEACON // AI-POWERED CODING PLATFORM',
+          subtitle: 'Where algorithms meet intelligent tutoring.',
+          description: 'Beacon is an AI-powered DSA coding platform that helps developers practise coding problems, execute code, receive personalized AI tutoring, and track their learning progress.',
+          image: '/images/projects/beacon.png',
+          repoUrl: 'ADD_BEACON_GITHUB_REPOSITORY_URL',
+          demoUrl: 'https://beacon.com.vercel.app/',
+          flagship: true,
+          accent: 'acid',
+          contributions: [
+            'Architected and deployed five Spring Boot microservices.',
+            'Built an asynchronous Judge0 code execution pipeline.',
+            'Implemented callback-driven testcase evaluation.',
+            'Added duplicate-callback protection.',
+            'Implemented concurrency-safe submission state updates and atomic status transitions.',
+            'Integrated WebSocket-based real-time result delivery.',
+            'Integrated Meta\'s Llama models through Cloudflare for AI-powered tutoring.',
+            'Implemented context-aware code analysis and persistent conversational memory.',
+            'Developed personalized learner insights and Socratic debugging experiences.',
+            'Added prompt-injection defenses.',
+            'Implemented monitoring and observability with Prometheus and Grafana.',
+            'Operated deployments across Render and Railway.'
+          ],
+          tech: ['Java', 'TypeScript', 'React', 'Spring Boot', 'Spring Cloud', 'Microservices', 'Cloudflare', 'Llama', 'Judge0', 'OAuth2', 'JWT', 'PostgreSQL', 'Prometheus', 'Grafana'],
+          architecture: ['Frontend', 'API Gateway', 'Authentication', 'Five Microservices', 'PostgreSQL / Redis', 'Judge0 Execution', 'AI Tutor']
+        },
+        {
+          id: 'parivahan',
+          code: 'PROJECT 02',
+          title: 'PARIVAHAN SEWA 2.0 // SMART TRANSPORT PLATFORM',
+          subtitle: 'Making complex transport services easier to navigate.',
+          description: 'A full-stack transport platform with AI-powered assistance, location discovery, RTO discovery, guided Driving Licence and Vehicle Registration workflows, application tracking, and document guidance.',
+          image: '/images/projects/parivahan.png',
+          repoUrl: 'https://github.com/Arojit45/Parivahan_Sewa2.0',
+          demoUrl: 'ADD_PARIVAHAN_DEMO_URL',
+          flagship: false,
+          accent: 'cyan',
+          contributions: [
+            'Built a React and Spring Boot application architecture.',
+            'Developed modular REST APIs.',
+            'Implemented Spring Security authentication and authorization.',
+            'Implemented layered backend services and request validation.',
+            'Added centralized exception handling.',
+            'Implemented 11-language internationalization.',
+            'Added a regional-language audio guide.',
+            'Integrated AI-powered assistance and RAG.',
+            'Integrated Leaflet.js for location-related experiences.'
+          ],
+          tech: ['Java', 'React', 'Spring Boot', 'Spring Security', 'Hibernate', 'PostgreSQL', 'Docker', 'Gemini API', 'RAG', 'Leaflet.js']
+        },
+        {
+          id: 'campushub',
+          code: 'PROJECT 03 // STARTUP EXPERIENCE',
+          title: 'CAMPUSHUB // EDTECH STARTUP',
+          subtitle: 'Backend engineering beyond personal projects.',
+          roleBadge: 'Backend Developer & Founding-Team Member • Dec 2025 – Present',
+          description: 'CampusHub is an EdTech student platform. I worked on backend services serving real users and handling examination-period traffic spikes.',
+          image: '/images/projects/campushub.png',
+          repoUrl: 'ADD_CAMPUSHUB_REPOSITORY_URL',
+          demoUrl: 'ADD_CAMPUSHUB_DEMO_URL',
+          flagship: false,
+          accent: 'magenta',
+          metrics: [
+            { value: '2,000+', label: 'Daily Users' },
+            { value: '13,000+', label: 'Peak Exam-Period Users' },
+            { value: '35+', label: 'REST APIs' }
+          ],
+          contributions: [
+            'Backend service development and maintenance.',
+            'JWT authentication.',
+            'Role-based access control (RBAC).',
+            'Request validation.',
+            'MongoDB schema and query optimization.',
+            'Redis TTL-based caching and rate limiting.'
+          ],
+          tech: ['Node.js', 'Express.js', 'MongoDB', 'Redis', 'JWT']
+        },
+        {
+          id: 'apnabudget',
+          code: 'PROJECT 04',
+          title: 'APNABUDGET // PERSONAL FINANCE SYSTEM',
+          subtitle: 'Helping students understand and manage their money.',
+          description: 'A student-focused finance management application engineered with secure authentication, modular services, and caching.',
+          image: '/images/projects/apnabudget.png',
+          repoUrl: 'https://github.com/Arojit45/Student-Budget',
+          demoUrl: 'ADD_APNABUDGET_DEMO_URL',
+          flagship: false,
+          accent: 'cyan',
+          contributions: [
+            'Developed 8+ application modules.',
+            'Built 30+ REST APIs.',
+            'Implemented Spring Security with JWT.',
+            'Created custom security filters.',
+            'Implemented cookie-based authentication.',
+            'Integrated Redis caching.',
+            'Built the full-stack frontend and backend experience.'
+          ],
+          tech: ['Java', 'Spring Boot', 'Spring Security', 'MySQL', 'Redis', 'React']
+        },
+        {
+          id: 'ai-mock-interview',
+          code: 'PROJECT 05',
+          title: 'AI MOCK INTERVIEW // VOICE INTERVIEW SYSTEM',
+          subtitle: 'An interactive interviewer that speaks and listens.',
+          description: 'An AI mock interview application with browser-based voice interaction and a structured interview experience.',
+          image: '/images/projects/ai-mock-interview.png',
+          repoUrl: 'ADD_AI_INTERVIEW_REPOSITORY_URL',
+          demoUrl: 'ADD_AI_INTERVIEW_DEMO_URL',
+          flagship: false,
+          accent: 'purple',
+          contributions: [
+            'Speech-to-text through browser Speech Recognition.',
+            'Text-to-speech through Speech Synthesis.',
+            'Adjustable speech speed and voice selection.',
+            'Automatic reading and stop controls.',
+            'Editable manual text-input fallback.',
+            'PostgreSQL-backed application.'
+          ],
+          tech: ['React', 'JavaScript', 'Tailwind CSS', 'PostgreSQL']
+        },
+        {
+          id: 'aquavision',
+          code: 'PROJECT 06 // SIH CONCEPT',
+          title: 'AQUAVISION // WATER POLLUTION MONITORING',
+          subtitle: 'Technology for a cleaner environment.',
+          description: 'A Smart India Hackathon project concept involving a floating device for water-pollution monitoring, blending environmental technology with modern software systems.',
+          image: '/images/projects/aquavision.png',
+          repoUrl: 'ADD_AQUAVISION_REPOSITORY_URL',
+          demoUrl: 'ADD_AQUAVISION_DEMO_URL',
+          flagship: false,
+          accent: 'aqua',
+          contributions: [
+            'Smart India Hackathon 2024 Finalist concept.',
+            'Designed around a floating water-pollution monitoring approach for cleaner ecosystems.'
+          ],
+          tech: ['Environmental Tech', 'SIH 2024', 'System Design']
+        }
+      ],
+      sideQuests: [
+        { name: 'ACP Bank', repoUrl: 'https://github.com/Arojit45/ACP-BANK', tag: 'BANKING SYSTEM' },
+        { name: 'FLY-RIDE', repoUrl: 'https://github.com/Arojit45/FLY-RIDE', tag: 'MOBILITY APP' },
+        { name: 'URL Shortener', repoUrl: 'https://github.com/Arojit45/Url_Shortener_Arojit', tag: 'BACKEND UTILITY' },
+        { name: 'Nature Nexus', repoUrl: 'https://github.com/Arojit45/Nature-Nexus', tag: 'ECO PLATFORM' }
+      ]
+    };
+
+    /* ========================================================================
+       TECHNOLOGY GALAXY CONFIG (Honest levels: CORE, HANDS-ON, EXPLORING)
+       ======================================================================== */
+    const TECH_GALAXY_CONFIG = [
+      // CORE LANGUAGE SYSTEMS
+      { name: 'Java 17', category: 'CORE LANGUAGE SYSTEMS', level: 'CORE', projects: ['Beacon', 'Parivahan Sewa 2.0', 'ApnaBudget'], desc: 'Primary backend language used for microservices, REST APIs, and scalable server-side systems.' },
+      { name: 'JavaScript', category: 'CORE LANGUAGE SYSTEMS', level: 'CORE', projects: ['CampusHub', 'AI Mock Interview', 'Parivahan Sewa 2.0'], desc: 'Used across React frontends and Node.js/Express backend services.' },
+      { name: 'TypeScript', category: 'CORE LANGUAGE SYSTEMS', level: 'HANDS-ON', projects: ['Beacon'], desc: 'Type-safe frontend engineering for complex UI workflows in Beacon.' },
+      { name: 'SQL', category: 'CORE LANGUAGE SYSTEMS', level: 'CORE', projects: ['Beacon', 'Parivahan Sewa 2.0', 'ApnaBudget', 'AI Mock Interview'], desc: 'Relational schema design and query optimization across PostgreSQL and MySQL.' },
+      { name: 'Python', category: 'CORE LANGUAGE SYSTEMS', level: 'HANDS-ON', projects: ['AI Lab Experiments'], desc: 'Used for scripting, AI experimentation, and prototyping.' },
+      { name: 'C', category: 'CORE LANGUAGE SYSTEMS', level: 'HANDS-ON', projects: ['DSA & Core CS'], desc: 'Foundational systems programming and algorithmic problem solving.' },
+      { name: 'HTML', category: 'CORE LANGUAGE SYSTEMS', level: 'CORE', projects: ['All Web Projects'], desc: 'Semantic markup and accessible web structure.' },
+      { name: 'CSS', category: 'CORE LANGUAGE SYSTEMS', level: 'CORE', projects: ['All Web Projects'], desc: 'Responsive layouts, custom animations, and modern UI styling.' },
+
+      // JAVA BACKEND ENGINE
+      { name: 'Spring Boot', category: 'JAVA BACKEND ENGINE', level: 'CORE', projects: ['Beacon', 'Parivahan Sewa 2.0', 'ApnaBudget'], desc: 'Core framework for building production-grade microservices and modular REST APIs.' },
+      { name: 'Spring Security', category: 'JAVA BACKEND ENGINE', level: 'CORE', projects: ['Beacon', 'Parivahan Sewa 2.0', 'ApnaBudget'], desc: 'JWT authentication, OAuth2, custom security filters, and cookie-based auth.' },
+      { name: 'Spring Cloud', category: 'JAVA BACKEND ENGINE', level: 'HANDS-ON', projects: ['Beacon'], desc: 'Microservices coordination and API Gateway routing in Beacon.' },
+      { name: 'Spring MVC', category: 'JAVA BACKEND ENGINE', level: 'CORE', projects: ['Beacon', 'Parivahan Sewa 2.0', 'ApnaBudget'], desc: 'Layered controller-service-repository architecture and centralized exception handling.' },
+      { name: 'Hibernate', category: 'JAVA BACKEND ENGINE', level: 'CORE', projects: ['Parivahan Sewa 2.0', 'ApnaBudget', 'Beacon'], desc: 'ORM persistence layer and entity relationship management.' },
+      { name: 'Microservices Architecture', category: 'JAVA BACKEND ENGINE', level: 'HANDS-ON', projects: ['Beacon'], desc: 'Architected and deployed 5 independent Spring Boot microservices.' },
+      { name: 'REST API Development', category: 'JAVA BACKEND ENGINE', level: 'CORE', projects: ['Beacon', 'CampusHub', 'ApnaBudget', 'Parivahan Sewa 2.0', 'Yozex'], desc: 'Designed and built 85+ REST APIs across startup, freelance, and flagship projects.' },
+      { name: 'API Gateway', category: 'JAVA BACKEND ENGINE', level: 'HANDS-ON', projects: ['Beacon'], desc: 'Centralized routing and request entry point for microservices.' },
+      { name: 'JWT', category: 'JAVA BACKEND ENGINE', level: 'CORE', projects: ['Beacon', 'CampusHub', 'ApnaBudget'], desc: 'Stateless authentication and authorization tokens.' },
+      { name: 'OAuth2', category: 'JAVA BACKEND ENGINE', level: 'HANDS-ON', projects: ['Beacon'], desc: 'Third-party identity and secure OAuth2 authentication flows.' },
+
+      // FULL-STACK / FRONTEND SYSTEM
+      { name: 'React', category: 'FULL-STACK / FRONTEND SYSTEM', level: 'CORE', projects: ['Beacon', 'Parivahan Sewa 2.0', 'ApnaBudget', 'AI Mock Interview'], desc: 'Primary frontend library for interactive dashboards and full-stack web apps.' },
+      { name: 'Angular', category: 'FULL-STACK / FRONTEND SYSTEM', level: 'HANDS-ON', projects: ['Frontend Exploration'], desc: 'Component-driven frontend architecture experience.' },
+
+      // MERN DEVELOPMENT CLUSTER
+      { name: 'Node.js', category: 'MERN DEVELOPMENT CLUSTER', level: 'CORE', projects: ['CampusHub', 'Yozex'], desc: 'Production backend runtime serving 2,000+ daily and 13,000+ peak exam-period users.' },
+      { name: 'Express.js', category: 'MERN DEVELOPMENT CLUSTER', level: 'CORE', projects: ['CampusHub', 'Yozex'], desc: 'REST API routing, middleware validation, and RBAC.' },
+      { name: 'MongoDB', category: 'MERN DEVELOPMENT CLUSTER', level: 'CORE', projects: ['CampusHub'], desc: 'NoSQL schema design and query optimization for high-traffic student workloads.' },
+
+      // AI ENGINEERING LAB
+      { name: 'LLMs', category: 'AI ENGINEERING LAB', level: 'EXPLORING', projects: ['Beacon', 'Parivahan Sewa 2.0'], desc: 'Building practical LLM-powered tutoring and guidance applications.' },
+      { name: 'Llama', category: 'AI ENGINEERING LAB', level: 'HANDS-ON', projects: ['Beacon'], desc: 'Integrated Meta Llama models via Cloudflare for Socratic coding tutoring.' },
+      { name: 'RAG', category: 'AI ENGINEERING LAB', level: 'EXPLORING', projects: ['Beacon', 'Parivahan Sewa 2.0'], desc: 'Retrieval-Augmented Generation for grounded, context-aware AI responses.' },
+      { name: 'Spring AI', category: 'AI ENGINEERING LAB', level: 'EXPLORING', projects: ['AI Lab'], desc: 'Exploring AI orchestration natively inside the Spring ecosystem.' },
+      { name: 'Gemini API', category: 'AI ENGINEERING LAB', level: 'HANDS-ON', projects: ['Parivahan Sewa 2.0'], desc: 'Integrated Gemini API for intelligent transport guidance.' },
+      { name: 'OpenAI APIs', category: 'AI ENGINEERING LAB', level: 'EXPLORING', projects: ['AI Lab'], desc: 'Experimenting with structured outputs, embeddings, and tool calling.' },
+      { name: 'Embeddings', category: 'AI ENGINEERING LAB', level: 'EXPLORING', projects: ['AI Lab'], desc: 'Semantic vector representations for retrieval and similarity search.' },
+      { name: 'Conversational Memory', category: 'AI ENGINEERING LAB', level: 'HANDS-ON', projects: ['Beacon'], desc: 'Persistent multi-turn conversational context for personalized debugging.' },
+
+      // DATABASE SYSTEMS
+      { name: 'PostgreSQL', category: 'DATABASE SYSTEMS', level: 'CORE', projects: ['Beacon', 'Parivahan Sewa 2.0', 'AI Mock Interview'], desc: 'Primary relational database for transactional integrity and concurrency safety.' },
+      { name: 'MySQL', category: 'DATABASE SYSTEMS', level: 'HANDS-ON', projects: ['ApnaBudget'], desc: 'Relational database backing personal finance modules.' },
+      { name: 'Redis', category: 'DATABASE SYSTEMS', level: 'HANDS-ON', projects: ['Beacon', 'CampusHub', 'ApnaBudget'], desc: 'TTL-based caching, rate limiting, and high-speed state access.' },
+
+      // DEVOPS AND ENGINEERING TOOLS
+      { name: 'Docker', category: 'DEVOPS AND ENGINEERING TOOLS', level: 'HANDS-ON', projects: ['Parivahan Sewa 2.0', 'Beacon'], desc: 'Containerizing backend services for consistent deployments.' },
+      { name: 'Prometheus', category: 'DEVOPS AND ENGINEERING TOOLS', level: 'HANDS-ON', projects: ['Beacon'], desc: 'Metrics scraping and system observability.' },
+      { name: 'Grafana', category: 'DEVOPS AND ENGINEERING TOOLS', level: 'HANDS-ON', projects: ['Beacon'], desc: 'Visual dashboards for monitoring microservice health.' },
+      { name: 'AWS', category: 'DEVOPS AND ENGINEERING TOOLS', level: 'EXPLORING', projects: ['Cloud Deployments'], desc: 'Exploring cloud infrastructure and deployment patterns.' },
+      { name: 'Render / Railway / Vercel', category: 'DEVOPS AND ENGINEERING TOOLS', level: 'HANDS-ON', projects: ['Beacon'], desc: 'Operating live multi-service production deployments.' },
+      { name: 'Git & GitHub', category: 'DEVOPS AND ENGINEERING TOOLS', level: 'CORE', projects: ['All Projects'], desc: 'Version control, branching workflows, and collaborative development.' },
+      { name: 'Postman / Swagger', category: 'DEVOPS AND ENGINEERING TOOLS', level: 'CORE', projects: ['Beacon', 'CampusHub', 'ApnaBudget'], desc: 'API testing, validation, and OpenAPI documentation.' },
+      { name: 'Maven & JUnit', category: 'DEVOPS AND ENGINEERING TOOLS', level: 'HANDS-ON', projects: ['Beacon', 'Parivahan Sewa 2.0', 'ApnaBudget'], desc: 'Java build automation and unit testing.' }
+    ];
+
+    /* ========================================================================
+       HELPER: CYBERPUNK HUD TOAST (No alert/confirm)
+       ======================================================================== */
+    let toastTimer = null;
+    function showHudToast(title, message) {
+      const toast = document.getElementById('hud-toast');
+      document.getElementById('hud-toast-title').textContent = title;
+      document.getElementById('hud-toast-msg').textContent = message;
+      toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+      }, 4200);
+    }
+
+    function handleExternalLink(url, label) {
+      if (!url || url.startsWith('ADD_')) {
+        showHudToast(
+          'CONFIGURATION PLACEHOLDER',
+          `${label} is set to "${url}". Update PROJECTS_CONFIG in index.html to activate this link.`
+        );
+        return false;
+      }
+      window.open(url, '_blank', 'noopener,noreferrer');
+      return true;
+    }
+
+    /* ========================================================================
+       1. ANIMATED NIGHT CITY SKYLINE CANVAS (HERO BACKGROUND)
+       ======================================================================== */
+    function initNightCityCanvas() {
+      const canvas = document.getElementById('nightcity-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      let width = 0, height = 0;
+      let buildings = [];
+      let rainDrops = [];
+      let particles = [];
+
+      function resize() {
+        width = canvas.width = canvas.offsetWidth || window.innerWidth;
+        height = canvas.height = canvas.offsetHeight || window.innerHeight;
+        generateCity();
+      }
+
+      function generateCity() {
+        buildings = [];
+        let x = 0;
+        while (x < width + 60) {
+          const w = 36 + Math.random() * 68;
+          const h = height * (0.22 + Math.random() * 0.42);
+          const accentColors = ['#00F5FF', '#FF2BD6', '#C7FF00', '#A855F7'];
+          buildings.push({
+            x,
+            w,
+            h,
+            color: accentColors[Math.floor(Math.random() * accentColors.length)],
+            windows: Math.floor(h / 22),
+            cols: Math.max(2, Math.floor(w / 16))
+          });
+          x += w + (Math.random() * 8 - 2);
+        }
+
+        rainDrops = Array.from({ length: Math.min(75, Math.floor(width / 18)) }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          len: 12 + Math.random() * 24,
+          speed: 3.5 + Math.random() * 5,
+          color: Math.random() > 0.3 ? 'rgba(0, 245, 255, 0.28)' : 'rgba(255, 43, 214, 0.24)'
+        }));
+
+        particles = Array.from({ length: 28 }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: 1 + Math.random() * 2,
+          vy: -0.3 - Math.random() * 0.5,
+          color: Math.random() > 0.5 ? '#00F5FF' : '#C7FF00'
+        }));
+      }
+
+      function draw() {
+        // Deep Night Sky Gradient
+        const sky = ctx.createLinearGradient(0, 0, 0, height);
+        sky.addColorStop(0, '#070914');
+        sky.addColorStop(0.55, '#0B1020');
+        sky.addColorStop(1, '#120B24');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, width, height);
+
+        // Distant Cyberpunk Moon / Neon Horizon Glow
+        const glow = ctx.createRadialGradient(width * 0.72, height * 0.35, 10, width * 0.72, height * 0.35, width * 0.42);
+        glow.addColorStop(0, 'rgba(255, 43, 214, 0.16)');
+        glow.addColorStop(0.5, 'rgba(0, 245, 255, 0.06)');
+        glow.addColorStop(1, 'transparent');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, width, height);
+
+        // Buildings Skyline
+        buildings.forEach((b) => {
+          const y = height - b.h;
+          ctx.fillStyle = '#090D1A';
+          ctx.fillRect(b.x, y, b.w, b.h);
+
+          // Neon Roof Trim
+          ctx.fillStyle = b.color;
+          ctx.globalAlpha = 0.55;
+          ctx.fillRect(b.x, y, b.w, 2);
+          ctx.globalAlpha = 1;
+
+          // Lit Windows
+          for (let r = 0; r < b.windows; r++) {
+            for (let c = 0; c < b.cols; c++) {
+              if ((r * 7 + c * 13 + Math.floor(b.x)) % 5 === 0) {
+                ctx.fillStyle = b.color;
+                ctx.globalAlpha = 0.22;
+                ctx.fillRect(b.x + 6 + c * 14, y + 10 + r * 20, 6, 8);
+              }
+            }
+          }
+          ctx.globalAlpha = 1;
+        });
+
+        // Digital Rain
+        rainDrops.forEach((d) => {
+          ctx.strokeStyle = d.color;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(d.x, d.y);
+          ctx.lineTo(d.x, d.y + d.len);
+          ctx.stroke();
+          if (!prefersReduced) {
+            d.y += d.speed;
+            if (d.y > height) {
+              d.y = -d.len;
+              d.x = Math.random() * width;
+            }
+          }
+        });
+
+        // Floating Neon Particles
+        particles.forEach((p) => {
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = 0.65;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.globalAlpha = 1;
+          if (!prefersReduced) {
+            p.y += p.vy;
+            if (p.y < 0) p.y = height;
+          }
+        });
+
+        if (!prefersReduced) {
+          requestAnimationFrame(draw);
+        }
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      draw();
+    }
+
+    /* ========================================================================
+       2. ANIMATED TYPING EFFECT
+       ======================================================================== */
+    function initTypingEffect() {
+      const el = document.getElementById('typing-role');
+      if (!el) return;
+      const roles = PROFILE_CONFIG.roles;
+      let roleIdx = 0;
+      let charIdx = 0;
+      let isDeleting = false;
+
+      function tick() {
+        const current = roles[roleIdx];
+        if (!isDeleting) {
+          el.textContent = current.slice(0, ++charIdx);
+          if (charIdx === current.length) {
+            isDeleting = true;
+            setTimeout(tick, 1800);
+            return;
+          }
+          setTimeout(tick, 65);
+        } else {
+          el.textContent = current.slice(0, --charIdx);
+          if (charIdx === 0) {
+            isDeleting = false;
+            roleIdx = (roleIdx + 1) % roles.length;
+            setTimeout(tick, 350);
+            return;
+          }
+          setTimeout(tick, 35);
+        }
+      }
+      tick();
+    }
+
+    /* ========================================================================
+       3. HERO AVATAR LOADER + LOCAL PREVIEW
+       ======================================================================== */
+    function initHeroAvatar() {
+      const img = document.getElementById('hero-avatar-img');
+      const fallback = document.getElementById('hero-avatar-svg-fallback');
+      const uploadInput = document.getElementById('avatar-upload-input');
+
+      // Check if /images/arojit-cyberpunk-avatar.png exists
+      const testImg = new Image();
+      testImg.onload = () => {
+        img.src = PROFILE_CONFIG.avatarPath;
+        img.classList.remove('hidden');
+        fallback.classList.add('hidden');
+      };
+      testImg.src = PROFILE_CONFIG.avatarPath;
+
+      // Allow Arojit to preview his own local PNG avatar live in browser
+      uploadInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          img.src = ev.target.result;
+          img.classList.remove('hidden');
+          fallback.classList.add('hidden');
+          showHudToast('AVATAR LOADED', 'Local avatar preview active. Place this file at public/images/arojit-cyberpunk-avatar.png for permanent use.');
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    /* ========================================================================
+       4. RENDER EXPLORING PILLS, PROJECTS, SIDE QUESTS & SOCIALS
+       ======================================================================== */
+    function renderExploringPills() {
+      const container = document.getElementById('exploring-pills');
+      container.innerHTML = PROFILE_CONFIG.exploringTopics.map((topic) => `
+        <span class="inline-flex items-center gap-2 px-3 py-1.5 bg-cyber-deep border border-cyber-magenta/35 text-xs sm:text-sm text-cyber-text">
+          <span class="font-mono text-[10px] px-1.5 py-0.5 bg-cyber-magenta/15 text-cyber-magenta">EXPLORING</span>
+          <span>${topic}</span>
+        </span>
+      `).join('');
+    }
+
+    function renderFeaturedProjects() {
+      const container = document.getElementById('featured-projects-container');
+      container.innerHTML = PROJECTS_CONFIG.featured.map((p, idx) => {
+        const isFirst = idx === 0;
+        const accentMap = {
+          acid: { text: 'text-cyber-acid', border: 'border-cyber-acid/40', badgeBg: 'bg-cyber-acid/15' },
+          cyan: { text: 'text-cyber-cyan', border: 'border-cyber-cyan/40', badgeBg: 'bg-cyber-cyan/15' },
+          magenta: { text: 'text-cyber-magenta', border: 'border-cyber-magenta/40', badgeBg: 'bg-cyber-magenta/15' },
+          purple: { text: 'text-cyber-purple', border: 'border-cyber-purple/40', badgeBg: 'bg-cyber-purple/15' },
+          aqua: { text: 'text-teal-300', border: 'border-teal-400/40', badgeBg: 'bg-teal-400/15' }
+        };
+        const a = accentMap[p.accent] || accentMap.cyan;
+
+        const metricsHtml = p.metrics ? `
+          <div class="grid grid-cols-3 gap-3 my-4">
+            ${p.metrics.map(m => `
+              <div class="bg-cyber-deep/90 border border-cyber-magenta/35 p-3 text-center clip-cyber-sm">
+                <div class="font-display font-black text-lg sm:text-2xl text-cyber-acid">${m.value}</div>
+                <div class="font-mono text-[10px] sm:text-xs text-cyber-muted uppercase">${m.label}</div>
+              </div>
+            `).join('')}
+          </div>
+        ` : '';
+
+        const archHtml = p.architecture ? `
+          <div class="mt-6 p-4 bg-cyber-deep/90 border border-cyber-acid/35 clip-cyber-sm">
+            <p class="font-mono text-[11px] text-cyber-acid uppercase tracking-widest mb-3">BEACON SYSTEM ARCHITECTURE // DATA FLOW</p>
+            <div class="flex flex-wrap items-center gap-2">
+              ${p.architecture.map((node, i) => `
+                <div class="px-3 py-1.5 bg-cyber-card border border-cyber-cyan/40 font-mono text-xs text-white shadow-[0_0_10px_rgba(0,245,255,0.12)]">${node}</div>
+                ${i < p.architecture.length - 1 ? '<div class="w-5 h-0.5 arch-connector hidden sm:block"></div><span class="text-cyber-cyan sm:hidden">→</span>' : ''}
+              `).join('')}
+            </div>
+          </div>
+        ` : '';
+
+        const hasLiveDemo = p.demoUrl && !p.demoUrl.startsWith('ADD_');
+
+        return `
+          <article class="dossier-card holo-card clip-cyber ${p.flagship ? 'flagship border-cyber-acid/40' : ''} ${isFirst ? 'is-open' : ''}"
+                   data-project-id="${p.id}" data-repo-url="${p.repoUrl}">
+            <!-- Dossier Header (Always Visible & Clickable to Toggle) -->
+            <button type="button"
+                    class="dossier-toggle w-full text-left p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 focus:outline-none focus:ring-1 focus:ring-cyber-cyan"
+                    aria-expanded="${isFirst ? 'true' : 'false'}">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                  <span class="font-mono text-xs px-2 py-0.5 ${a.badgeBg} border ${a.border} ${a.text}">${p.code}</span>
+                  ${p.roleBadge ? `<span class="font-mono text-xs text-cyber-acid">${p.roleBadge}</span>` : ''}
+                </div>
+                <h3 class="font-display font-bold ${p.flagship ? 'text-xl sm:text-3xl' : 'text-lg sm:text-2xl'} text-white tracking-wide">
+                  ${p.title}
+                </h3>
+                <p class="font-cyber text-sm sm:text-base text-cyber-muted mt-1">${p.subtitle}</p>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <span class="dossier-status font-mono text-xs uppercase tracking-widest ${a.text}">
+                  ${isFirst ? 'DECRYPTED' : 'OPEN DOSSIER'}
+                </span>
+                <span class="w-8 h-8 border ${a.border} flex items-center justify-center ${a.text} font-mono text-lg dossier-icon">
+                  ${isFirst ? '−' : '+'}
+                </span>
+              </div>
+            </button>
+
+            <!-- Collapsible Dossier Body -->
+            <div class="dossier-body">
+              <div class="dossier-inner">
+                <div class="px-5 sm:px-7 pb-7 pt-2 border-t border-cyber-cyan/15">
+                  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-4">
+                    <!-- 16:9 Screenshot Slot -->
+                    <div class="${p.flagship ? 'lg:col-span-6' : 'lg:col-span-5'}">
+                      <div class="relative aspect-video w-full bg-cyber-deep border border-cyber-cyan/30 overflow-hidden clip-cyber-sm group">
+                        <img src="${p.image}" alt="${p.title} Screenshot" loading="lazy"
+                             class="w-full h-full object-cover"
+                             onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+                        <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center cyber-grid">
+                          <span class="font-mono text-[10px] px-2 py-0.5 border border-cyber-cyan/40 text-cyber-cyan mb-2">16:9 VISUAL SLOT</span>
+                          <p class="font-display font-bold text-xs sm:text-sm text-white tracking-wider">PROJECT SCREENSHOT SLOT — ADD YOUR IMAGE</p>
+                          <p class="font-mono text-[11px] text-cyber-muted mt-1.5">${p.image}</p>
+                        </div>
+                      </div>
+                      ${metricsHtml}
+                    </div>
+
+                    <!-- Description & Contributions -->
+                    <div class="${p.flagship ? 'lg:col-span-6' : 'lg:col-span-7'} flex flex-col justify-between">
+                      <div>
+                        <p class="text-sm sm:text-base text-cyber-text leading-relaxed mb-4">${p.description}</p>
+                        <p class="font-mono text-[11px] text-cyber-cyan uppercase tracking-widest mb-2">KEY ENGINEERING CONTRIBUTIONS</p>
+                        <ul class="grid grid-cols-1 ${p.flagship ? 'sm:grid-cols-2' : ''} gap-1.5 text-xs sm:text-sm text-cyber-muted mb-5">
+                          ${p.contributions.map(c => `
+                            <li class="flex items-start gap-2">
+                              <span class="${a.text} mt-0.5">▸</span>
+                              <span>${c}</span>
+                            </li>
+                          `).join('')}
+                        </ul>
+                      </div>
+
+                      <!-- Tech Stack & Action Buttons -->
+                      <div>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                          ${p.tech.map(t => `<span class="px-2 py-0.5 bg-cyber-deep border border-cyber-cyan/25 font-mono text-[11px] text-cyber-text">${t}</span>`).join('')}
+                        </div>
+                        <div class="flex flex-wrap items-center gap-3">
+                          <button type="button"
+                                  onclick="handleExternalLink('${p.repoUrl}', '${p.title} Repository')"
+                                  class="sandevistan-btn clip-cyber-btn px-5 py-2.5 bg-cyber-cyan text-cyber-bg font-display font-bold text-xs tracking-widest uppercase hover:bg-cyber-acid transition">
+                            OPEN REPOSITORY ↗
+                          </button>
+                          ${hasLiveDemo ? `
+                            <a href="${p.demoUrl}" target="_blank" rel="noopener noreferrer"
+                               class="sandevistan-btn clip-cyber-btn px-5 py-2.5 bg-cyber-magenta/20 border border-cyber-magenta text-white font-display font-bold text-xs tracking-widest uppercase hover:bg-cyber-magenta/35 transition">
+                              LIVE DEMO ↗
+                            </a>
+                          ` : ''}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  ${archHtml}
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      initDossierInteractions();
+    }
+
+    function initDossierInteractions() {
+      const cards = Array.from(document.querySelectorAll('.dossier-card'));
+
+      function setOpenCard(targetCard) {
+        cards.forEach((card) => {
+          const isTarget = card === targetCard;
+          card.classList.toggle('is-open', isTarget);
+          const btn = card.querySelector('.dossier-toggle');
+          const status = card.querySelector('.dossier-status');
+          const icon = card.querySelector('.dossier-icon');
+          if (btn) btn.setAttribute('aria-expanded', isTarget ? 'true' : 'false');
+          if (status) status.textContent = isTarget ? 'DECRYPTED' : 'OPEN DOSSIER';
+          if (icon) icon.textContent = isTarget ? '−' : '+';
+        });
+      }
+
+      // Manual click toggle (full mobile & keyboard accessibility)
+      cards.forEach((card) => {
+        const btn = card.querySelector('.dossier-toggle');
+        btn.addEventListener('click', () => {
+          if (card.classList.contains('is-open')) {
+            setOpenCard(null);
+          } else {
+            setOpenCard(card);
+          }
+        });
+      });
+
+      // Scroll-direction-aware automatic dossier reveal & collapse
+      let lastScrollY = window.scrollY;
+      let scrollDirection = 'down';
+      window.addEventListener('scroll', () => {
+        const currentY = window.scrollY;
+        scrollDirection = currentY >= lastScrollY ? 'down' : 'up';
+        lastScrollY = currentY;
+      }, { passive: true });
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && scrollDirection === 'down') {
+            setOpenCard(entry.target);
+          } else if (!entry.isIntersecting && scrollDirection === 'up' && entry.boundingClientRect.top > window.innerHeight * 0.65) {
+            if (entry.target.classList.contains('is-open')) {
+              entry.target.classList.remove('is-open');
+              const btn = entry.target.querySelector('.dossier-toggle');
+              const status = entry.target.querySelector('.dossier-status');
+              const icon = entry.target.querySelector('.dossier-icon');
+              if (btn) btn.setAttribute('aria-expanded', 'false');
+              if (status) status.textContent = 'OPEN DOSSIER';
+              if (icon) icon.textContent = '+';
+            }
+          }
+        });
+      }, { threshold: 0.32, rootMargin: '-12% 0px -22% 0px' });
+
+      cards.forEach((card) => observer.observe(card));
+    }
+
+    function renderSideQuests() {
+      const grid = document.getElementById('side-quests-grid');
+      grid.innerHTML = PROJECTS_CONFIG.sideQuests.map((sq) => `
+        <a href="${sq.repoUrl}" target="_blank" rel="noopener noreferrer"
+           class="holo-card clip-cyber-sm p-5 block group">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-mono text-[10px] text-cyber-cyan border border-cyber-cyan/35 px-2 py-0.5">${sq.tag}</span>
+            <span class="text-cyber-muted group-hover:text-cyber-acid transition">↗</span>
+          </div>
+          <h4 class="font-display font-bold text-base text-white group-hover:text-cyber-cyan transition">${sq.name}</h4>
+          <p class="font-mono text-[11px] text-cyber-muted mt-2 truncate">${sq.repoUrl.replace('https://github.com/', '')}</p>
+        </a>
+      `).join('');
+    }
+
+    /* ========================================================================
+       5. INTERACTIVE TECHNOLOGY GALAXY
+       ======================================================================== */
+    function initTechGalaxy() {
+      const tabsContainer = document.getElementById('tech-category-tabs');
+      const nodesContainer = document.getElementById('tech-nodes-container');
+      const categories = ['ALL', ...new Set(TECH_GALAXY_CONFIG.map((t) => t.category))];
+      let activeCategory = 'ALL';
+      let selectedTech = TECH_GALAXY_CONFIG[0];
+
+      function updateInspector(tech) {
+        selectedTech = tech;
+        document.getElementById('inspector-name').textContent = tech.name;
+        const levelEl = document.getElementById('inspector-level');
+        levelEl.textContent = tech.level;
+        levelEl.className = 'font-mono text-[11px] px-2.5 py-0.5 border ' + (
+          tech.level === 'CORE' ? 'border-cyber-cyan text-cyber-cyan bg-cyber-cyan/10' :
+          tech.level === 'HANDS-ON' ? 'border-cyber-acid text-cyber-acid bg-cyber-acid/10' :
+          'border-cyber-magenta text-cyber-magenta bg-cyber-magenta/10'
+        );
+        document.getElementById('inspector-category').textContent = tech.category;
+        document.getElementById('inspector-desc').textContent = tech.desc;
+        document.getElementById('inspector-projects').innerHTML = tech.projects.map((proj) => `
+          <span class="px-2.5 py-1 bg-cyber-deep border border-cyber-acid/40 font-mono text-xs text-cyber-acid">${proj}</span>
+        `).join('');
+      }
+
+      function renderTabs() {
+        tabsContainer.innerHTML = categories.map((cat) => `
+          <button type="button" data-cat="${cat}"
+                  class="px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider border transition ${
+                    activeCategory === cat
+                      ? 'bg-cyber-cyan text-cyber-bg border-cyber-cyan font-bold'
+                      : 'bg-cyber-card/80 text-cyber-muted border-cyber-cyan/25 hover:border-cyber-cyan hover:text-white'
+                  }">
+            ${cat}
+          </button>
+        `).join('');
+
+        tabsContainer.querySelectorAll('button').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeCategory = btn.dataset.cat;
+            renderTabs();
+            renderNodes();
+          });
+        });
+      }
+
+      function renderNodes() {
+        const filtered = activeCategory === 'ALL'
+          ? TECH_GALAXY_CONFIG
+          : TECH_GALAXY_CONFIG.filter((t) => t.category === activeCategory);
+
+        nodesContainer.innerHTML = filtered.map((t) => {
+          const isSelected = selectedTech && selectedTech.name === t.name;
+          const levelDot = t.level === 'CORE' ? 'bg-cyber-cyan' : t.level === 'HANDS-ON' ? 'bg-cyber-acid' : 'bg-cyber-magenta';
+          return `
+            <button type="button" data-tech="${t.name}"
+                    class="tech-node inline-flex items-center gap-2 px-3.5 py-2 clip-cyber-sm border font-mono text-xs transition ${
+                      isSelected
+                        ? 'bg-cyber-cyan/20 border-cyber-cyan text-white shadow-[0_0_16px_rgba(0,245,255,0.3)]'
+                        : 'bg-cyber-deep/90 border-cyber-cyan/25 text-cyber-text hover:border-cyber-magenta hover:text-white'
+                    }">
+              <span class="w-2 h-2 rounded-full ${levelDot}"></span>
+              <span>${t.name}</span>
+            </button>
+          `;
+        }).join('');
+
+        nodesContainer.querySelectorAll('.tech-node').forEach((btn) => {
+          const techObj = TECH_GALAXY_CONFIG.find((t) => t.name === btn.dataset.tech);
+          btn.addEventListener('mouseenter', () => updateInspector(techObj));
+          btn.addEventListener('click', () => {
+            updateInspector(techObj);
+            renderNodes();
+          });
+        });
+      }
+
+      renderTabs();
+      renderNodes();
+      updateInspector(selectedTech);
+    }
+
+    /* ========================================================================
+       6. SOCIAL PORTAL CARDS
+       ======================================================================== */
+    function renderSocialCards() {
+      const grid = document.getElementById('social-cards-grid');
+      const accentClasses = {
+        cyan: 'border-cyber-cyan/40 hover:border-cyber-cyan text-cyber-cyan',
+        blue: 'border-cyber-blue/40 hover:border-cyber-blue text-cyber-blue',
+        magenta: 'border-cyber-magenta/40 hover:border-cyber-magenta text-cyber-magenta',
+        acid: 'border-cyber-acid/40 hover:border-cyber-acid text-cyber-acid'
+      };
+      grid.innerHTML = PROFILE_CONFIG.socials.map((s) => `
+        <a href="${s.url}" target="${s.id === 'email' ? '_self' : '_blank'}" rel="noopener noreferrer"
+           class="holo-card clip-cyber-sm p-6 block group border ${accentClasses[s.accent]}">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-display font-bold text-lg text-white group-hover:text-cyber-cyan transition">${s.label}</span>
+            <span class="font-mono text-sm">↗</span>
+          </div>
+          <p class="font-mono text-xs mb-2 break-all">${s.handle}</p>
+          <p class="text-xs text-cyber-muted">${s.desc}</p>
+        </a>
+      `).join('');
+    }
+
+    /* ========================================================================
+       7. NAVIGATION & ACTIVE SECTION HIGHLIGHT
+       ======================================================================== */
+    function initNavigation() {
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      menuBtn.addEventListener('click', () => {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden', isOpen);
+        menuBtn.setAttribute('aria-expanded', String(!isOpen));
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const navObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            navLinks.forEach((l) => {
+              const active = l.dataset.nav === entry.target.id;
+              l.classList.toggle('text-cyber-acid', active);
+              l.classList.toggle('text-cyber-muted', !active);
+            });
+          }
+        });
+      }, { threshold: 0.35 });
+
+      sections.forEach((sec) => navObserver.observe(sec));
+    }
+
+    /* ========================================================================
+       INITIALIZE UNIVERSE ON WINDOW LOAD
+       ======================================================================== */
+    window.onload = function () {
+      document.getElementById('current-year').textContent = new Date().getFullYear();
+      initNightCityCanvas();
+      initTypingEffect();
+      initHeroAvatar();
+      renderExploringPills();
+      renderFeaturedProjects();
+      renderSideQuests();
+      initTechGalaxy();
+      renderSocialCards();
+      initNavigation();
+    };
+  </script>
+</body>
+</html>
