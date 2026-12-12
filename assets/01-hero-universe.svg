@@ -151,7 +151,8 @@
   <text x="700" y="74" class="sans" font-size="13.5" fill="#F8FAFC" font-weight="bold">&quot;Hey! Welcome to my digital universe.&quot;</text>
 
   <!-- Stylized Arojit Cyberpunk Edgerunners SVG Character (Scaled & Positioned cleanly) -->
-  <g transform="translate(700, 74) scale(0.86)" class="char-float">
+  <g transform="translate(700, 74) scale(0.86)">
+    <g class="char-float">
     <!-- Holographic Hex Backdrop -->
     <polygon points="180,25 315,100 315,280 180,355 45,280 45,100" fill="#0B1020" fill-opacity="0.65" stroke="url(#neonRim)" stroke-width="2.2" stroke-dasharray="10 6" />
 
@@ -203,6 +204,7 @@
     <path d="M168 183 Q180 191 192 183" fill="none" stroke="#5C2D1E" stroke-width="2.5" stroke-linecap="round" />
     <path d="M170 200 Q180 207 190 200 Q186 209 180 210 Q174 209 170 200 Z" fill="#0B0F1A" opacity="0.85" />
     <line x1="214" y1="158" x2="224" y2="158" stroke="#00F5FF" stroke-width="1.5" opacity="0.7" />
+    </g>
   </g>
 
   <!-- Subtle CRT Scanline Overlay -->
