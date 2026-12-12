@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 505" width="100%" role="img" aria-label="Featured Projects and Side Quests">
+  <defs>
+    <linearGradient id="bg4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070914" />
+      <stop offset="100%" stop-color="#0B1020" />
+    </linearGradient>
+    <pattern id="grid4" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#00F5FF" stroke-opacity="0.06" stroke-width="1" />
+    </pattern>
+    <style>
+      .mono { font-family: 'Consolas', 'Courier New', monospace; }
+      .disp { font-family: 'Arial Black', 'Segoe UI', sans-serif; }
+      .sans { font-family: 'Segoe UI', Arial, sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="1100" height="505" rx="12" fill="url(#bg4)" />
+  <rect width="1100" height="505" rx="12" fill="url(#grid4)" />
+
+  <!-- Header -->
+  <text x="36" y="38" class="mono" font-size="11.5" fill="#00F5FF" letter-spacing="2.8">[ SECTOR_02 // PROJECT UNIVERSE ]</text>
+  <text x="36" y="68" class="disp" font-size="26" fill="#F8FAFC" letter-spacing="1">DEPLOYED SYSTEMS &amp; FLAGSHIP BUILDS</text>
+
+  <!-- FLAGSHIP PROJECT: BEACON -->
+  <polygon points="36,86 1064,86 1064,208 1044,228 36,228" fill="#11182B" stroke="#C7FF00" stroke-width="1.6" />
+  <rect x="36" y="86" width="1028" height="3" fill="#C7FF00" />
+  <rect x="54" y="100" width="175" height="20" fill="#C7FF00" fill-opacity="0.14" stroke="#C7FF00" stroke-opacity="0.6" />
+  <text x="64" y="114" class="mono" font-size="10.5" fill="#C7FF00" font-weight="bold">PROJECT 01 // FLAGSHIP</text>
+  <text x="862" y="114" class="mono" font-size="11" fill="#00F5FF">LIVE: beacon.com.vercel.app</text>
+
+  <text x="54" y="144" class="disp" font-size="18.5" fill="#FFFFFF">BEACON // AI-POWERED DSA CODING &amp; TUTORING PLATFORM</text>
+  <text x="54" y="168" class="sans" font-size="13" fill="#CBD5E1">5 Spring Boot microservices · Async Judge0 code execution · Concurrency-safe testcase evaluation · WebSockets · Meta Llama via Cloudflare ·</text>
+  <text x="54" y="187" class="sans" font-size="13" fill="#CBD5E1">Context-aware AI tutor with conversational memory &amp; prompt-injection defense · Prometheus &amp; Grafana observability.</text>
+  <text x="54" y="212" class="mono" font-size="11" fill="#C7FF00">JAVA · TYPESCRIPT · REACT · SPRING BOOT · SPRING CLOUD · POSTGRESQL · REDIS · JUDGE0 · LLAMA · OAUTH2 · PROMETHEUS · GRAFANA</text>
+
+  <!-- 2x2 GRID OF FEATURED PROJECTS -->
+  <!-- Project 02: Parivahan Sewa 2.0 -->
+  <polygon points="36,244 540,244 540,328 526,342 36,342" fill="#11182B" stroke="#00F5FF" stroke-opacity="0.45" />
+  <text x="54" y="266" class="mono" font-size="10.5" fill="#00F5FF">PROJECT 02 // SMART TRANSPORT</text>
+  <text x="54" y="288" class="disp" font-size="15.5" fill="#FFFFFF">PARIVAHAN SEWA 2.0</text>
+  <text x="54" y="308" class="sans" font-size="12" fill="#94A3B8">AI/RAG transport platform, 11-language i18n, audio guide &amp; Leaflet maps.</text>
+  <text x="54" y="328" class="mono" font-size="10.5" fill="#00F5FF">JAVA · SPRING BOOT · REACT · POSTGRESQL · DOCKER · GEMINI · RAG</text>
+
+  <!-- Project 03: ApnaBudget -->
+  <polygon points="560,244 1064,244 1064,328 1050,342 560,342" fill="#11182B" stroke="#00F5FF" stroke-opacity="0.45" />
+  <text x="578" y="266" class="mono" font-size="10.5" fill="#00F5FF">PROJECT 03 // FINTECH PLATFORM</text>
+  <text x="578" y="288" class="disp" font-size="15.5" fill="#FFFFFF">APNABUDGET // PERSONAL FINANCE</text>
+  <text x="578" y="308" class="sans" font-size="12" fill="#94A3B8">8+ modules, 30+ REST APIs, JWT cookie auth, custom filters &amp; Redis sync.</text>
+  <text x="578" y="328" class="mono" font-size="10.5" fill="#00F5FF">JAVA · SPRING BOOT · SPRING SECURITY · MYSQL · REDIS · REACT</text>
+
+  <!-- Project 04: AI Mock Interview -->
+  <polygon points="36,356 540,356 540,424 526,438 36,438" fill="#11182B" stroke="#A855F7" stroke-opacity="0.5" />
+  <text x="54" y="378" class="mono" font-size="10.5" fill="#A855F7">PROJECT 04 // VOICE AI SYSTEM</text>
+  <text x="305" y="378" class="mono" font-size="10" fill="#00F5FF">ai-interviewer-mu-two.vercel.app</text>
+  <text x="54" y="399" class="disp" font-size="15" fill="#FFFFFF">AI MOCK INTERVIEW</text>
+  <text x="54" y="421" class="sans" font-size="12" fill="#94A3B8">Browser Speech Recognition &amp; Synthesis interviewer · React · PostgreSQL</text>
+
+  <!-- Project 05: AquaVision -->
+  <polygon points="560,356 1064,356 1064,424 1050,438 560,438" fill="#11182B" stroke="#FF2BD6" stroke-opacity="0.5" />
+  <text x="578" y="378" class="mono" font-size="10.5" fill="#FF2BD6">PROJECT 05 // SIH 2024 FINALIST CONCEPT</text>
+  <text x="578" y="399" class="disp" font-size="15" fill="#FFFFFF">AQUAVISION // WATER MONITORING</text>
+  <text x="578" y="421" class="sans" font-size="12" fill="#94A3B8">Floating water-pollution monitoring device concept · Environmental Tech</text>
+
+  <!-- Bottom Side Quests Strip -->
+  <rect x="36" y="454" width="1028" height="34" fill="#070914" stroke="#00F5FF" stroke-opacity="0.25" />
+  <text x="52" y="475" class="mono" font-size="11.5" fill="#C7FF00" font-weight="bold">MORE PROJECTS //</text>
+  <text x="178" y="475" class="mono" font-size="11" fill="#E2E8F0">ACP Bank (Microservices) · Weather App (Python) · FLY-RIDE (MERN) · URL Shortener · Nature Nexus</text>
+</svg>
